@@ -1,10 +1,10 @@
-/* carrozzeria U2-PLUS drive-v1: old-display compatibility + reliable asset updates */
-const CACHE='carrozzeria-u2plus-mic-drive-v5-pty-info-line';
-const ASSETS=['./','./index.html','./faceplate.jpg','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
-self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.indexOf('carrozzeria-u2plus-mic-')===0&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',event=>{
- const req=event.request;if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin)return;
- if(req.mode==='navigate'){event.respondWith(fetch(req).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE).then(c=>c.put(req,copy))}return response}).catch(()=>caches.match(req).then(r=>r||caches.match('./index.html'))));return}
- event.respondWith(caches.match(req).then(hit=>hit||fetch(req)));
+const CACHE='carrozzeria-cyan-straight-20261125-v1';
+const ASSETS=['./index.html','./faceplate.webp','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const WHITELIST=new Set(['index.html','faceplate.webp','manifest.webmanifest','icon-192.png','icon-512.png','sw.js']);
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting()});
+self.addEventListener('activate',e=>{e.waitUntil(Promise.all([self.clients.claim(),caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('carrozzeria-cyan-')&&k!==CACHE).map(k=>caches.delete(k))))]))});
+self.addEventListener('fetch',e=>{
+ const u=new URL(e.request.url),scope=new URL(self.registration.scope);
+ if(e.request.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname)||!WHITELIST.has(u.pathname.split('/').pop()))return;
+ e.respondWith(fetch(e.request).then(r=>{if(r.ok){const clone=r.clone();caches.open(CACHE).then(c=>c.put(e.request,clone)).catch(()=>{})}return r}).catch(()=>caches.match(e.request)));
 });
