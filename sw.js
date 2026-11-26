@@ -1,4 +1,4 @@
-const CACHE='carrozzeria-cyan-straight-20261125-v1';
+const CACHE='carrozzeria-cyan-silver-mic-20261125-v1';
 const ASSETS=['./index.html','./faceplate.webp','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 const WHITELIST=new Set(['index.html','faceplate.webp','manifest.webmanifest','icon-192.png','icon-512.png','sw.js']);
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting()});

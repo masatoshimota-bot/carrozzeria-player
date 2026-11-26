@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
-<title>carrozzeria CYAN | Straight Logo Edition</title>
+<title>carrozzeria SILVER CYAN | AutoDrive Edition</title>
 <style>
 :root{color-scheme:dark;--c:#4beaff;--soft:#a5f2ff;--muted:#7c9faa;--border:#235766;--panel:#091c25}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -16,7 +16,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 52% 12%,#1a
 button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 .shell{width:100%;max-width:1660px;margin:auto;padding:12px 15px 26px;display:flex;flex-direction:column;gap:9px;align-items:stretch;min-height:100vh;justify-content:center}
 .topline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px;padding:2px 5px;color:#8bcbdc;letter-spacing:.045em;font-size:12px}
-.topline strong{color:#dafcff;font-size:13px;letter-spacing:.11em}.status{display:flex;align-items:center;gap:8px;font-size:11px;white-space:nowrap}.lamp{width:8px;height:8px;border-radius:50%;background:#34616a;box-shadow:0 0 0 2px #18313a}.lamp.live{background:#37eaff;box-shadow:0 0 10px #30ebff}
+.topline strong{color:#dce8f2;font-size:13px;letter-spacing:.11em}.status{display:flex;align-items:center;gap:8px;font-size:11px;white-space:nowrap}.lamp{width:8px;height:8px;border-radius:50%;background:#34616a;box-shadow:0 0 0 2px #18313a}.lamp.live{background:#37eaff;box-shadow:0 0 10px #30ebff}
 .headunit{position:relative;width:100%;height:0;padding-top:33.142857%;background:#050e15 url('faceplate.webp') center / 100% 100% no-repeat;border-radius:14px;overflow:hidden;flex:0 0 auto;box-shadow:0 16px 40px #0009}
 .headunit img{position:absolute;left:0;top:0;display:block;width:100%;height:100%;pointer-events:none;user-select:none}
 #visualizer{position:absolute;left:12.7%;top:28.7%;width:72.9%;height:43.6%;display:block;box-shadow:0 0 5px #0031428c}
@@ -28,7 +28,7 @@ button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button
 .transport{display:flex;align-items:center;gap:5px}.btn{border-radius:8px;border:1px solid #2d6b7d;background:linear-gradient(#173545,#071a25);color:#c0f9ff;padding:8px 12px;min-height:39px;white-space:nowrap;font-size:12px;font-weight:650}.btn:active{background:#195064}.btn.primary{background:linear-gradient(#12637b,#0a3041);border-color:#42d5ef;color:#f0feff;text-shadow:0 0 8px #4df4ff}
 .btn.icon{font-size:19px;line-height:1;min-width:38px}.btn.selected{color:#6ffaff;border-color:#30b9d9;box-shadow:inset 0 0 9px #27b4de33}
 .seeker{display:flex;align-items:center;gap:8px;flex:2 1 270px;color:#9ccbd6;font:12px monospace;font-variant-numeric:tabular-nums}.seeker input{flex:1;min-width:65px;accent-color:#4aebff}.volume{display:flex;align-items:center;gap:7px;color:#a4d8e8;font-size:12px}.volume input{width:86px;accent-color:#4aebff}
-.toolbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px}.toolbar .btn{min-height:37px}.fileinput{display:none}.hint{text-align:center;min-height:18px;font-size:11px;color:#7198a7}
+.toolbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}.toolbar .btn{min-height:37px}.fileinput{display:none}.hint{text-align:center;min-height:18px;font-size:11px;color:#7198a7}
 .dialogmask{position:fixed;inset:0;background:#01090be6;z-index:50;display:none;align-items:center;justify-content:center;padding:8px;backdrop-filter:blur(6px)}.dialogmask.show{display:flex}
 .dialog{width:96vw;max-width:850px;height:auto;max-height:92vh;display:flex;flex-direction:column;min-height:0;border-radius:14px;border:1px solid #367284;background:linear-gradient(135deg,#0b2530,#040c13);box-shadow:0 20px 60px #000d;overflow:hidden}
 .dhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid #244d60;flex:0 0 auto}.dhead strong{letter-spacing:.09em;color:#91efff;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -44,7 +44,8 @@ button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button
 @media(max-height:480px) and (orientation:landscape){.shell{padding:3px;gap:3px}.topline{min-height:18px}.controls{padding:5px 9px}.toolbar .btn{min-height:31px}.hint{display:none}.dialogmask{padding:3px}.dialog{max-height:97vh;width:98vw}.dhead{padding:6px 9px}.dbody{padding:7px 10px}.dtabs{margin-bottom:7px;gap:5px}.dtab{min-height:30px;padding:5px 8px;font-size:11px}.field{min-height:33px;padding:6px 8px}.row{margin:7px 0}.note{font-size:11px}}
 
 /* The photographed brand was removed from faceplate.webp. Render an upright, sharp wordmark. */
-.face-brand{position:absolute;left:39.1%;top:75.6%;width:22.4%;height:10.9%;display:flex;align-items:center;justify-content:center;z-index:1;pointer-events:none;white-space:nowrap;color:#fff;letter-spacing:-.055em;font-family:Arial,Helvetica,"Noto Sans JP",sans-serif;font-style:normal;font-weight:800;font-size:clamp(12px,3.25vw,49px);line-height:1;text-shadow:0 1px 2px #000,0 0 7px #dae7fa44;}
+.face-brand{position:absolute;left:39.1%;top:75.6%;width:22.4%;height:10.9%;display:flex;align-items:center;justify-content:center;z-index:1;pointer-events:none;white-space:nowrap;color:#d6e2e9;letter-spacing:-.035em;font-family:Arial,Helvetica,"Noto Sans JP",sans-serif;font-style:normal;font-weight:600;font-size:clamp(12px,3.15vw,47px);line-height:1;text-shadow:0 1px 1px #000,0 0 8px #b8d5ee45;}
+.face-brand em{color:#e3ebf2;background:linear-gradient(180deg,#ffffff 0%,#e7eef6 30%,#aab8c6 57%,#e8f0f7 86%,#bfcbd6 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-weight:600;}
 .face-brand em{font-style:normal}
 @media(max-width:700px){.face-brand{font-size:3.25vw}}
 </style>
@@ -67,16 +68,16 @@ button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button
     <div class="seeker"><span id="timeNow">00:00</span><input type="range" min="0" max="1000" value="0" id="seek" aria-label="再生位置"><span id="timeTotal">00:00</span></div>
     <div class="volume"><span>VOL</span><input id="volume" type="range" min="0" max="100" value="50" aria-label="音量"><span id="volumeNumber">50</span></div>
   </div>
-  <nav class="toolbar" aria-label="プレーヤーの操作"><button class="btn primary" id="pickFiles">＋ 音楽を追加</button><button class="btn" id="openPlaylist">☷ 曲一覧・保存</button><button class="btn" id="openEq">▥ 11 BAND EQ</button><button class="btn" id="openDrive">☁ Google Drive</button><button class="btn" id="openMic">◎ 外部音（マイク）</button><button class="btn" id="runDemo">♫ 動作デモ</button><button class="btn" id="fullscreen">⛶ 全画面</button></nav>
-  <div class="hint" id="hint">音楽を再生すると、青いスペアナが実際の音声に合わせて動きます。</div>
+  <nav class="toolbar" aria-label="プレーヤーの操作"><button class="btn primary" id="pickFiles">＋ 音楽を追加</button><button class="btn" id="openPlaylist">☷ 曲一覧・保存</button><button class="btn" id="openEq">▥ 11 BAND EQ</button><button class="btn primary" id="quickDrive" title="登録済みottocastフォルダーに接続して再生">☁ Drive自動接続</button><button class="btn" id="openDrive">☁ 設定</button><button class="btn" id="openMic" aria-pressed="false" title="車内スピーカーから鳴る音をマイクで解析。Bluetooth信号自体を直接取得する機能ではありません">◎ 車内音スペアナ</button><button class="btn" id="runDemo">♫ 動作デモ</button><button class="btn" id="fullscreen">⛶ 全画面</button></nav>
+  <div class="hint" id="hint">車内音スペアナはマイク方式です。Bluetooth内部音声の直接取得には対応していません。Google Driveの自動接続は従来どおり利用できます。</div>
 </div>
 <input class="fileinput" type="file" multiple accept="audio/*,.mp3,.m4a,.aac,.flac,.wav,.ogg,.opus" id="fileInput">
 <div class="dialogmask" id="dialogmask"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dhead"><strong id="dialogTitle">MUSIC LIBRARY</strong><button class="btn" id="closeDialog">✕ 閉じる</button></div><div class="dbody">
   <div class="dtabs"><button class="dtab" data-tab="playlist">曲一覧・端末保存</button><button class="dtab" data-tab="eq">11 BAND EQ</button><button class="dtab" data-tab="drive">Google Drive</button><button class="dtab" data-tab="mic">外部音</button></div>
   <section class="panel" id="panel-playlist"><div class="row"><button class="btn primary" id="addInDialog">＋ 音楽追加</button><button class="btn" id="saveMusic">端末に保存</button><button class="btn" id="loadMusic">保存曲を再読込</button><button class="btn" id="clearList">一覧をクリア</button></div><p class="note">端末保存曲は以前のcarrozzeriaプレーヤーと同じ保存領域を使用します。一覧をクリアしても保存曲のデータは削除しません。</p><div class="items" id="playlistItems"></div></section>
   <section class="panel" id="panel-eq"><p class="note">11バンドの音質調整は実際の音声処理に反映されます（±12 dB）。スペアナの32本のバーは音声解析用です。</p><div class="eqpresets" id="eqPresets"></div><div class="eqgrid" id="eqBands"></div><div class="row"><button class="btn" id="resetEQ">全バンドを0 dBに戻す</button><span id="eqPresetName" class="note">FLAT</span></div></section>
-  <section class="panel" id="panel-drive"><div class="boxnote note">Googleドライブの音楽フォルダーを一度登録すると、ログイン後にその曲を読み込めます。Googleへの再認証が必要になる場合があります。</div><label class="caption" for="googleClientId">Google OAuth 2.0 クライアントID（ウェブアプリケーション）</label><input class="field" id="googleClientId" placeholder="123456789-xxxx.apps.googleusercontent.com" autocomplete="off" spellcheck="false"><div class="row"><button class="btn primary" id="googleLogin">Googleにログイン</button><button class="btn" id="googleLogout">接続解除</button><span id="googleStatus" class="note">未接続</span></div><div class="boxnote"><div class="caption" style="margin:0 0 6px">★ 登録済み音楽フォルダー：<span id="preferredFolder">なし</span></div><div class="row"><button class="btn primary" id="registerFolder">このフォルダーを登録</button><button class="btn" id="refreshFolder">最新の曲を取得</button><button class="btn" id="forgetFolder">登録解除</button></div><label class="checklabel"><input type="checkbox" checked id="driveAutoLoad">ログイン後に登録フォルダーを自動読み込み</label></div><label class="caption" for="driveFolderUrl">フォルダーURL / IDから開く（任意）</label><input class="field" id="driveFolderUrl" placeholder="https://drive.google.com/drive/folders/..."><div class="row"><button class="btn" id="driveOpenUrl">このフォルダーを開く</button><button class="btn" id="driveRoot">マイドライブ</button><button class="btn" id="driveBack">一つ上へ</button><button class="btn" id="driveImportAll">表示中の曲を全部追加</button></div><div class="drivepath" id="drivePath">マイドライブ（未接続）</div><div class="items" id="driveItems"></div><p class="note" id="driveInfo">GoogleログインにはHTTPS（GitHub Pagesなど）が必要です。アクセストークンは端末へ保存しません。</p></section>
-  <section class="panel" id="panel-mic"><div class="boxnote note">周囲の音をマイクで拾ってスペアナを動かします。YouTubeアプリの内部音声を直接取得する機能ではありません。マイク対応ブラウザと利用許可が必要です。</div><div class="row"><button class="btn primary" id="startMic">マイク解析を開始</button><button class="btn" id="stopMic">停止</button><span class="note" id="micInfo">停止中</span></div></section>
+  <section class="panel" id="panel-drive"><div class="boxnote note">前回登録したフォルダーへ起動時に自動接続を試みます。MP3は対応端末でストリーミング再生し、次曲を先読みします。未登録なら「ottocast」という名前のフォルダーを探します。Googleの認証が必要な場合はメイン画面の「☁ Drive自動接続」を一度押してください。</div><label class="caption" for="googleClientId">Google OAuth 2.0 クライアントID（ウェブアプリケーション）</label><input class="field" id="googleClientId" placeholder="123456789-xxxx.apps.googleusercontent.com" autocomplete="off" spellcheck="false"><div class="row"><button class="btn primary" id="googleLogin">Googleにログイン</button><button class="btn" id="googleLogout">接続解除</button><span id="googleStatus" class="note">未接続</span></div><div class="boxnote"><div class="caption" style="margin:0 0 6px">★ 登録済み音楽フォルダー：<span id="preferredFolder">なし</span></div><div class="row"><button class="btn primary" id="registerFolder">このフォルダーを登録</button><button class="btn" id="refreshFolder">最新の曲を取得</button><button class="btn" id="forgetFolder">登録解除</button></div><label class="checklabel"><input type="checkbox" checked id="driveAutoLoad">起動時に自動接続を試す・接続後に登録フォルダーを読み込む</label><label class="checklabel" style="margin-top:7px"><input type="checkbox" checked id="driveAutoplay">曲一覧取得後、先頭曲の自動再生を試す（ブラウザによっては再生ボタンが必要）</label></div><label class="caption" for="driveFolderUrl">フォルダーURL / IDから開く（任意）</label><input class="field" id="driveFolderUrl" placeholder="https://drive.google.com/drive/folders/..."><div class="row"><button class="btn" id="driveOpenUrl">このフォルダーを開く</button><button class="btn" id="driveRoot">マイドライブ</button><button class="btn" id="driveBack">一つ上へ</button><button class="btn" id="driveImportAll">表示中の曲を全部追加</button></div><div class="drivepath" id="drivePath">マイドライブ（未接続）</div><div class="items" id="driveItems"></div><p class="note" id="driveInfo">GoogleログインにはHTTPSが必要です。Googleの認証や自動再生が制限される場合は一度ボタンを押してください。アクセストークン・パスワードは端末に保存しません。</p></section>
+  <section class="panel" id="panel-mic"><div class="boxnote note">スマートフォンの音楽がBluetooth経由で車内スピーカーから鳴る場合、その音をU2-PLUSで利用できるマイクから拾ってスペアナを動かします。Bluetoothの内部音声を直接取得する機能ではありません。U2-PLUSのブラウザでマイクを使用できる場合に限ります。音楽が鳴っている状態で「マイク解析を開始」を押してください。</div><div class="row"><button class="btn primary" id="startMic">マイク解析を開始</button><button class="btn" id="stopMic">停止</button><span class="note" id="micInfo">停止中</span></div></section>
 </div></div></div>
 <div class="toast" id="toast"></div>
 <audio id="audio" preload="metadata"></audio>
@@ -93,9 +94,10 @@ const spectrumHz=Array.from({length:32},(_,i)=>31*Math.pow(17000/31,i/31));
 const smooth=spectrumHz.map(()=>0),peaks=spectrumHz.map(()=>0);
 const PRESETS={FLAT:[0,0,0,0,0,0,0,0,0,0,0],ROCK:[5,4,2,0,-2,-1,2,3,4,3,2],POP:[-1,1,3,4,2,0,1,3,2,1,0],JAZZ:[3,2,1,0,-2,-1,1,3,4,3,2],CLASSIC:[3,3,2,1,0,0,-1,-1,2,3,3],USER:[0,0,0,0,0,0,0,0,0,0,0]};
 const DRIVE_PREF='carrozzeria_drive_music_folder_v1', DRIVE_CLIENT='carrozzeria_drive_client_id', DRIVE_AUTO='carrozzeria_drive_auto_import_v1';
+const DRIVE_AUTOPLAY='carrozzeria_drive_autoplay_v1', DRIVE_GRANT='carrozzeria_drive_auth_granted_v1';
 const drive={token:'',client:null,clientId:'',folder:'root',folderName:'マイドライブ',history:[],items:[],loading:false,preferred:null};
-let driveAuto=true;
-try{const o=JSON.parse(localStorage.getItem('retroplayer-settings')||'{}');if(Number.isFinite(o.volume))volume=Math.max(0,Math.min(100,o.volume));if(o.preset in PRESETS)eqPreset=o.preset;if(Array.isArray(o.eq)&&o.eq.length===11)eqLevels=o.eq.map(v=>Math.min(12,Math.max(-12,Number(v)||0)));else eqLevels=PRESETS[eqPreset].slice();shuffle=!!o.shuffle;repeat=Math.max(0,Math.min(2,o.repeat||0));const f=JSON.parse(localStorage.getItem(DRIVE_PREF)||'null');if(f&&f.id)drive.preferred={id:f.id,name:f.name||'音楽フォルダー'};driveAuto=localStorage.getItem(DRIVE_AUTO)!=='false';$('googleClientId').value=localStorage.getItem(DRIVE_CLIENT)||''}catch(e){}
+let driveAuto=true,driveAutoplay=true,driveLoginAttempted=false,driveLastAuthError='';
+try{const o=JSON.parse(localStorage.getItem('retroplayer-settings')||'{}');if(Number.isFinite(o.volume))volume=Math.max(0,Math.min(100,o.volume));if(o.preset in PRESETS)eqPreset=o.preset;if(Array.isArray(o.eq)&&o.eq.length===11)eqLevels=o.eq.map(v=>Math.min(12,Math.max(-12,Number(v)||0)));else eqLevels=PRESETS[eqPreset].slice();shuffle=!!o.shuffle;repeat=Math.max(0,Math.min(2,o.repeat||0));const f=JSON.parse(localStorage.getItem(DRIVE_PREF)||'null');if(f&&f.id)drive.preferred={id:f.id,name:f.name||'音楽フォルダー'};driveAuto=localStorage.getItem(DRIVE_AUTO)!=='false';driveAutoplay=localStorage.getItem(DRIVE_AUTOPLAY)!=='false';$('googleClientId').value=localStorage.getItem(DRIVE_CLIENT)||''}catch(e){}
 function saveSettings(){try{localStorage.setItem('retroplayer-settings',JSON.stringify({volume,preset:eqPreset,eq:eqLevels,shuffle,repeat}))}catch(e){}}
 function flash(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>$('toast').classList.remove('show'),3000)}
 function setStatus(text,on=false){$('status').textContent=text;$('lamp').classList.toggle('live',on)}
@@ -106,24 +108,164 @@ function connectAudio(){if(ac)return;const AC=window.AudioContext||window.webkit
 function applyEQ(){if(!ac)return;filters.forEach((f,i)=>f.gain.setTargetAtTime(eqLevels[i],ac.currentTime,.025))}
 function updatePlayer(){const t=tracks[active];$('trackTitle').textContent=t?'♫ '+t.title:'♫ 音楽ファイルを選択してください';$('sourceName').textContent=t?(t.driveId?'GOOGLE DRIVE':'LOCAL AUDIO'):'LOCAL AUDIO';$('playToggle').textContent=audio.paused?'▶':'Ⅱ';$('playToggle').setAttribute('aria-label',audio.paused?'再生':'一時停止');$('shuffleBtn').classList.toggle('selected',shuffle);$('repeatBtn').classList.toggle('selected',repeat>0);$('repeatBtn').textContent=repeat===2?'↻¹':'↻';$('timeNow').textContent=fmt(audio.currentTime);$('timeTotal').textContent=fmt(audio.duration);$('seek').value=Number.isFinite(audio.duration)&&audio.duration>0?Math.round(audio.currentTime/audio.duration*1000):0;setStatus(mode==='mic'?'MIC / LIVE':audio.paused?'READY / CYAN AUDIO':t&&t.driveId?'GOOGLE DRIVE / PLAYING':'LOCAL AUDIO / PLAYING',mode==='mic'||!audio.paused);if('mediaSession'in navigator&&t){try{navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist,album:'carrozzeria CYAN'})}catch(e){}}}
 function appendLocal(blob,over={}){const name=guessName(blob.name);const t={source:'local',blob,title:over.title||name.title,artist:over.artist||name.artist,uri:URL.createObjectURL(blob),saved:!!over.saved,id:over.id??null};tracks.push(t);return t}
-function appendDrive(f){let t=tracks.find(t=>t.driveId===f.id);if(t)return t;const n=guessName(f.name);t={source:'drive',driveId:f.id,title:n.title,artist:n.artist,uri:'',blob:null,saved:false};tracks.push(t);return t}
-function clearDriveUri(t){if(t&&t.driveId&&t.uri){URL.revokeObjectURL(t.uri);t.uri='';t.blob=null}}
-async function loadTrack(index,autoplay=true){if(index<0||index>=tracks.length)return;const serial=++loadingSerial;stopMicrophone();audio.pause();const previous=tracks[active];if(previous&&previous.driveId&&previous!==tracks[index])clearDriveUri(previous);active=index;audio.removeAttribute('src');audio.load();updatePlayer();const t=tracks[index];try{let url=t.uri;if(!url&&t.driveId){setStatus('GOOGLE DRIVE / DOWNLOADING');url=await getDriveAudio(t);if(serial!==loadingSerial)return}if(!url)throw Error('音声データを読み込めません');audio.src=url;audio.load();if(autoplay)await play()}catch(e){if(serial===loadingSerial){flash('再生できません: '+(e.message||e));setStatus('PLAYBACK ERROR')}}renderPlaylist()}
+function appendDrive(f){let t=tracks.find(t=>t.driveId===f.id);if(t){t.filename=f.name||t.filename;t.fileSize=Number(f.size)||t.fileSize||0;return t}const n=guessName(f.name);t={source:'drive',driveId:f.id,filename:f.name,fileSize:Number(f.size)||0,title:n.title,artist:n.artist,uri:'',blob:null,saved:false,usedAt:0,pending:null};tracks.push(t);return t}
+
+// 高速化: データを捨てず適量だけ一時保持し、次曲を先読みする。
+// DB名・既存Google設定キーは変更せず、アクセストークンも保存しない。
+const DRIVE_CACHE_BYTES=56*1024*1024;
+const DRIVE_CACHE_SONGS=5;
+const NEXT_PREFETCH_LIMIT=14*1024*1024;
+let streamState=null,preloadTimer=0;
+function mediaUrl(t){return 'https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(t.driveId)+'?alt=media'}
+function trimDriveCache(){
+ const cached=tracks.filter(t=>t.driveId&&t.uri&&t.uri.startsWith('blob:')&&t.blob);
+ cached.sort((a,b)=>(a.usedAt||0)-(b.usedAt||0));
+ let size=cached.reduce((sum,t)=>sum+t.blob.size,0),count=cached.length;
+ for(const t of cached){
+  if(size<=DRIVE_CACHE_BYTES&&count<=DRIVE_CACHE_SONGS)break;
+  if(t===tracks[active]||t.pending)continue;
+  size-=t.blob.size;count--;clearDriveUri(t);
+ }
+}
+function haltStream(){
+ const s=streamState;streamState=null;
+ if(!s)return;
+ try{s.cancelReady?.()}catch(e){}
+ try{s.controller.abort()}catch(e){}
+ if(s.url){try{URL.revokeObjectURL(s.url)}catch(e){}}
+}
+function canMp3Stream(t){
+ return !!(t&&t.driveId&&!t.uri&&!t.pending&&/\.mp3$/i.test(t.filename||'')&&
+  window.MediaSource&&MediaSource.isTypeSupported&&MediaSource.isTypeSupported('audio/mpeg')&&window.ReadableStream&&window.AbortController);
+}
+function appendAudioData(sourceBuffer, data){
+ return new Promise((resolve,reject)=>{
+  const done=()=>{cleanup();resolve()};
+  const fail=()=>{cleanup();reject(Error('音声バッファに追加できません'))};
+  const cleanup=()=>{sourceBuffer.removeEventListener('updateend',done);sourceBuffer.removeEventListener('error',fail)};
+  sourceBuffer.addEventListener('updateend',done);sourceBuffer.addEventListener('error',fail);
+  try{sourceBuffer.appendBuffer(data)}catch(e){cleanup();reject(e)}
+ });
+}
+// MP3だけは受信した部分から再生。MSE非対応・エラー時は通常の全件取得へフォールバック。
+function beginMp3Stream(t, serial){
+ const ms=new MediaSource(),url=URL.createObjectURL(ms),controller=new AbortController();
+ const state={url,controller,serial};streamState=state;
+ let resolveReady,rejectReady,readyDone=false;
+ const ready=new Promise((resolve,reject)=>{resolveReady=resolve;rejectReady=reject});
+ const ok=()=>{if(!readyDone){readyDone=true;resolveReady(url)}};
+ const err=e=>{if(!readyDone){readyDone=true;rejectReady(e)}};
+ state.cancelReady=()=>err(Error('切り替えました'));
+ ms.addEventListener('sourceopen',async()=>{
+  try{
+   if(streamState!==state||serial!==loadingSerial)return;
+   const sb=ms.addSourceBuffer('audio/mpeg');
+   const resp=await driveFetch(mediaUrl(t),{signal:controller.signal});
+   if(!resp.body||!resp.body.getReader)throw Error('ストリーミング非対応');
+   const reader=resp.body.getReader();
+   let chunks=[],bufferedBytes=0,totalBytes=0,keepChunks=Number(t.fileSize)>0&&Number(t.fileSize)<=NEXT_PREFETCH_LIMIT?[]:null;
+   while(true){
+    if(controller.signal.aborted||streamState!==state||serial!==loadingSerial){try{await reader.cancel()}catch(e){}return}
+    const {value,done}=await reader.read();
+    if(value&&value.byteLength){
+     chunks.push(value);bufferedBytes+=value.byteLength;totalBytes+=value.byteLength;
+     if(keepChunks)keepChunks.push(value);
+     if(keepChunks&&totalBytes>NEXT_PREFETCH_LIMIT)keepChunks=null;
+    }
+    if(bufferedBytes>=192*1024||(done&&bufferedBytes)){
+     const part=new Uint8Array(bufferedBytes);let pos=0;
+     for(const block of chunks){part.set(block,pos);pos+=block.byteLength}
+     await appendAudioData(sb,part);
+     chunks=[];bufferedBytes=0;
+     ok();
+    }
+    if(done)break;
+   }
+   if(!totalBytes)throw Error('音声ファイルが空です');
+   if(ms.readyState==='open'&&!sb.updating)ms.endOfStream();
+   ok();
+   if(keepChunks&&tracks.includes(t)){
+    const blob=new Blob(keepChunks,{type:'audio/mpeg'});
+    t.blob=blob;t.uri=URL.createObjectURL(blob);t.usedAt=Date.now();trimDriveCache();
+   }
+  }catch(e){
+   if(controller.signal.aborted||streamState!==state)return;
+   err(e);
+   if(readyDone&&serial===loadingSerial){setStatus('GOOGLE DRIVE / NETWORK ERROR');flash('通信が不安定です。曲を再選択してください')}
+   try{if(ms.readyState==='open')ms.endOfStream('network')}catch(x){}
+  }
+ },{once:true});
+ return {url,ready,state};
+}
+function queueNextDrive(){
+ clearTimeout(preloadTimer);
+ preloadTimer=setTimeout(()=>{
+  if(!drive.token||active<0||!tracks.length||audio.paused)return;
+  let t=null;
+  for(let i=1;i<=Math.min(3,tracks.length-1);i++){
+   const candidate=tracks[(active+i)%tracks.length];
+   if(candidate&&candidate.driveId&&!candidate.uri&&!candidate.pending&&candidate!==tracks[active]){t=candidate;break}
+  }
+  if(!t||Number(t.fileSize)>NEXT_PREFETCH_LIMIT||!Number(t.fileSize))return;
+  getDriveAudio(t,{background:true}).catch(()=>{});
+ },1600);
+}
+
+function clearDriveUri(t){if(t&&t.driveId&&t.uri){URL.revokeObjectURL(t.uri);t.uri='';t.blob=null;t.usedAt=0}}
+async function loadTrack(index,autoplay=true){
+ if(index<0||index>=tracks.length)return;
+ const serial=++loadingSerial;
+ clearTimeout(preloadTimer);
+ stopMicrophone();
+ audio.pause();haltStream();
+ active=index;
+ audio.removeAttribute('src');audio.load();updatePlayer();
+ const t=tracks[index];
+ try{
+  let url=t.uri;
+  if(!url&&t.driveId){
+   if(!drive.token)throw Error('Googleに再接続してください');
+   if(canMp3Stream(t)){
+    setStatus('DRIVE / STREAMING');
+    const job=beginMp3Stream(t,serial);
+    audio.src=job.url;audio.load();
+    try{
+     const playPromise=autoplay?play():Promise.resolve();
+     await job.ready;
+     if(serial!==loadingSerial)return;
+     await playPromise;
+     renderPlaylist();return;
+    }catch(e){
+     if(serial!==loadingSerial)return;
+     haltStream();audio.removeAttribute('src');audio.load();
+     setStatus('DRIVE / 通常読み込みに切替');
+    }
+   }
+   url=await getDriveAudio(t,{background:false,serial});
+   if(serial!==loadingSerial)return;
+  }
+  if(!url)throw Error('音声データを読み込めません');
+  if(t.driveId)t.usedAt=Date.now();
+  audio.src=url;audio.load();
+  if(autoplay)await play();
+ }catch(e){if(serial===loadingSerial){flash('再生できません: '+(e.message||e));setStatus('PLAYBACK ERROR')}}
+ if(serial===loadingSerial){renderPlaylist();trimDriveCache()}
+}
 async function play(){if(mode==='mic')stopMicrophone();if(!tracks.length){$('fileInput').click();flash('音楽を選択してください');return}try{connectAudio();await ac.resume();if(active<0){await loadTrack(0,true);return}if(!audio.src){await loadTrack(active,true);return}await audio.play()}catch(e){flash('再生できません: '+(e.message||e))}}
 function playPause(){if(audio.paused)play();else audio.pause()}
 function next(delta=1){if(!tracks.length)return;let i=active;if(shuffle&&tracks.length>1){do{i=Math.floor(Math.random()*tracks.length)}while(i===active)}else i=(active+delta+tracks.length)%tracks.length;loadTrack(i,true)}
-function clearList(){if(!confirm('曲一覧をクリアしますか？端末に保存した曲は削除しません。'))return;loadingSerial++;audio.pause();audio.removeAttribute('src');audio.load();tracks.forEach(t=>{if(t.uri)URL.revokeObjectURL(t.uri)});tracks=[];active=-1;updatePlayer();renderPlaylist()}
+function clearList(){if(!confirm('曲一覧をクリアしますか？端末に保存した曲は削除しません。'))return;loadingSerial++;clearTimeout(preloadTimer);haltStream();audio.pause();audio.removeAttribute('src');audio.load();tracks.forEach(t=>{if(t.pendingController)t.pendingController.abort();if(t.uri)URL.revokeObjectURL(t.uri)});tracks=[];active=-1;updatePlayer();renderPlaylist()}
 function dispatch(action){switch(action){case'play':playPause();break;case'prev':next(-1);break;case'next':next(1);break;case'shuffle':shuffle=!shuffle;saveSettings();updatePlayer();flash('シャッフル '+(shuffle?'ON':'OFF'));break;case'repeat':repeat=(repeat+1)%3;saveSettings();updatePlayer();flash(['リピートOFF','全曲リピート','1曲リピート'][repeat]);break}}
 document.querySelectorAll('[data-action]').forEach(el=>el.addEventListener('click',()=>dispatch(el.dataset.action)));
-audio.addEventListener('timeupdate',updatePlayer);audio.addEventListener('durationchange',updatePlayer);audio.addEventListener('play',updatePlayer);audio.addEventListener('pause',updatePlayer);audio.addEventListener('ended',()=>{if(repeat===2){audio.currentTime=0;play()}else if(shuffle||repeat===1||active<tracks.length-1)next(1);else updatePlayer()});audio.addEventListener('error',()=>{if(audio.src)flash('音声形式が再生できません。MP3などをお試しください')});
+audio.addEventListener('timeupdate',updatePlayer);audio.addEventListener('durationchange',updatePlayer);audio.addEventListener('play',updatePlayer);audio.addEventListener('playing',queueNextDrive);audio.addEventListener('pause',updatePlayer);audio.addEventListener('ended',()=>{if(repeat===2){audio.currentTime=0;play()}else if(shuffle||repeat===1||active<tracks.length-1)next(1);else updatePlayer()});audio.addEventListener('error',()=>{if(audio.src)flash('音声形式が再生できません。MP3などをお試しください')});
 $('seek').addEventListener('input',ev=>{if(Number.isFinite(audio.duration)&&audio.duration>0){audio.currentTime=Number(ev.target.value)*audio.duration/1000;updatePlayer()}});$('volume').addEventListener('input',e=>setVolume(e.target.value));
 $('pickFiles').onclick=$('addInDialog').onclick=()=>$('fileInput').click();$('fileInput').addEventListener('change',e=>{const fs=Array.from(e.target.files||[]);const start=tracks.length;for(const f of fs){if(f.size>0)appendLocal(f)}renderPlaylist();updatePlayer();closeDialog();if(fs.length&&active<0)loadTrack(start,true);flash(fs.length+'曲追加しました');e.target.value=''})
 function openDialog(tab){$('dialogmask').classList.add('show');document.body.style.overflow='hidden';selectTab(tab)}function closeDialog(){$('dialogmask').classList.remove('show');document.body.style.overflow=''}
 $('closeDialog').onclick=closeDialog;$('dialogmask').addEventListener('click',e=>{if(e.target===$('dialogmask'))closeDialog()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDialog();if(e.key===' '&&e.target===document.body){e.preventDefault();playPause()}});
-$('openPlaylist').onclick=()=>openDialog('playlist');$('openEq').onclick=()=>openDialog('eq');$('openDrive').onclick=()=>openDialog('drive');$('openMic').onclick=()=>openDialog('mic');document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>selectTab(x.dataset.tab));
+$('openPlaylist').onclick=()=>openDialog('playlist');$('openEq').onclick=()=>openDialog('eq');$('openDrive').onclick=()=>openDialog('drive');$('openMic').onclick=()=>{if(mode==='mic')stopMicrophone();else startMicrophone();};document.querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>selectTab(x.dataset.tab));
 function selectTab(tab){for(const x of document.querySelectorAll('[data-tab]'))x.classList.toggle('on',x.dataset.tab===tab);for(const id of ['playlist','eq','drive','mic'])$('panel-'+id).classList.toggle('on',id===tab);$('dialogTitle').textContent={playlist:'MUSIC LIBRARY',eq:'11 BAND GRAPHIC EQUALIZER',drive:'GOOGLE DRIVE MUSIC LIBRARY',mic:'MIC / EXTERNAL AUDIO'}[tab];if(tab==='playlist')renderPlaylist();if(tab==='eq')renderEQ();if(tab==='drive')renderDrive()}
-function renderPlaylist(){const el=$('playlistItems');el.replaceChildren();if(!tracks.length){el.textContent='曲がありません。音楽を追加してください。';return}tracks.forEach((t,i)=>{const row=document.createElement('div');row.className='item'+(i===active?' active':'');const n=document.createElement('span');n.className='num';n.textContent=String(i+1).padStart(2,'0');const b=document.createElement('button');b.className='name';b.textContent=t.title;b.title=t.title;b.onclick=()=>{loadTrack(i,true);closeDialog()};const meta=document.createElement('span');meta.className='meta';meta.textContent=t.driveId?'☁ Drive':t.saved?'保存済':'端末';const del=document.createElement('button');del.className='btn';del.textContent='外す';del.onclick=()=>{if(i===active){audio.pause();audio.removeAttribute('src');active=-1}tracks.splice(i,1);if(t.uri)URL.revokeObjectURL(t.uri);if(active>i)active--;renderPlaylist();updatePlayer()};row.append(n,b,meta,del);el.append(row)})}
+function renderPlaylist(){const el=$('playlistItems');el.replaceChildren();if(!tracks.length){el.textContent='曲がありません。音楽を追加してください。';return}tracks.forEach((t,i)=>{const row=document.createElement('div');row.className='item'+(i===active?' active':'');const n=document.createElement('span');n.className='num';n.textContent=String(i+1).padStart(2,'0');const b=document.createElement('button');b.className='name';b.textContent=t.title;b.title=t.title;b.onclick=()=>{loadTrack(i,true);closeDialog()};const meta=document.createElement('span');meta.className='meta';meta.textContent=t.driveId?'☁ Drive':t.saved?'保存済':'端末';const del=document.createElement('button');del.className='btn';del.textContent='外す';del.onclick=()=>{if(i===active){loadingSerial++;haltStream();audio.pause();audio.removeAttribute('src');audio.load();active=-1}if(t.pendingController)t.pendingController.abort();tracks.splice(i,1);if(t.uri)URL.revokeObjectURL(t.uri);if(active>i)active--;renderPlaylist();updatePlayer()};row.append(n,b,meta,del);el.append(row)})}
 function renderEQ(){const p=$('eqPresets');p.replaceChildren();Object.keys(PRESETS).filter(x=>x!=='USER').concat('USER').forEach(name=>{const b=document.createElement('button');b.className='btn'+(eqPreset===name?' selected':'');b.textContent=name;b.onclick=()=>{eqPreset=name;if(name!=='USER')eqLevels=PRESETS[name].slice();applyEQ();saveSettings();renderEQ()};p.append(b)});const el=$('eqBands');el.replaceChildren();hz.forEach((f,i)=>{const col=document.createElement('div');col.className='eqband';const lbl=document.createElement('b');lbl.textContent=labels[i];const slider=document.createElement('input');slider.type='range';slider.min=-12;slider.max=12;slider.step=.5;slider.value=eqLevels[i];slider.setAttribute('aria-label',labels[i]+'Hz');const d=document.createElement('span');d.textContent=(eqLevels[i]>0?'+':'')+eqLevels[i]+'dB';slider.oninput=()=>{eqLevels[i]=Number(slider.value);eqPreset='USER';d.textContent=(eqLevels[i]>0?'+':'')+eqLevels[i]+'dB';applyEQ();saveSettings();$('eqPresetName').textContent='USER'};col.append(lbl,slider,d);el.append(col)});$('eqPresetName').textContent=eqPreset}
 $('resetEQ').onclick=()=>{eqPreset='FLAT';eqLevels=PRESETS.FLAT.slice();applyEQ();saveSettings();renderEQ()};
 $('fullscreen').onclick=()=>{const el=document.documentElement;if(!document.fullscreenElement){try{const result=(el.requestFullscreen||el.webkitRequestFullscreen)?.call(el);if(result?.catch)result.catch(()=>flash('全画面表示できません'))}catch(e){flash('全画面表示できません')}}else document.exitFullscreen?.()};
@@ -136,35 +278,165 @@ async function loadStored(){try{const d=await db();const all=await new Promise((
 async function saveAll(){try{const d=await db();let count=0;for(const t of tracks){if(!t.blob||t.saved)continue;await new Promise((res,rej)=>{const tx=d.transaction('tracks','readwrite');const rec={blob:t.blob,name:t.blob.name||t.title,title:t.title,artist:t.artist};if(t.id!=null)rec.id=t.id;const req=tx.objectStore('tracks').put(rec);req.onsuccess=()=>{t.id=req.result;t.saved=true};tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});count++}renderPlaylist();flash(count+' 曲を端末に保存しました')}catch(e){flash('保存できません: '+e.message)}}
 $('saveMusic').onclick=saveAll;$('loadMusic').onclick=async()=>flash((await loadStored())+' 曲を読み込みました');$('clearList').onclick=clearList;
 // Microphone analysis never sends microphone audio to speakers, preventing feedback.
-async function startMicrophone(){try{if(!navigator.mediaDevices?.getUserMedia)throw Error('このブラウザはマイク取得に非対応です');audio.pause();stopMicrophone();micStream=await navigator.mediaDevices.getUserMedia({audio:true});const AC=window.AudioContext||window.webkitAudioContext;micContext=new AC();micSource=micContext.createMediaStreamSource(micStream);micAnalyser=micContext.createAnalyser();micAnalyser.fftSize=4096;micAnalyser.smoothingTimeConstant=.62;micSource.connect(micAnalyser);micData=new Uint8Array(micAnalyser.frequencyBinCount);await micContext.resume();mode='mic';$('micInfo').textContent='解析中';updatePlayer();flash('マイク音声の解析を開始しました')}catch(e){$('micInfo').textContent='開始できません';flash('マイクを利用できません: '+e.message)}}
-function stopMicrophone(){if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;if(micContext)micContext.close().catch(()=>{});micContext=null;micAnalyser=null;micData=null;mode='audio';$('micInfo').textContent='停止中';updatePlayer()}
+async function startMicrophone(){try{if(!navigator.mediaDevices?.getUserMedia)throw Error('このブラウザはマイク取得に非対応です');audio.pause();stopMicrophone();micStream=await navigator.mediaDevices.getUserMedia({audio:true});const AC=window.AudioContext||window.webkitAudioContext;micContext=new AC();micSource=micContext.createMediaStreamSource(micStream);micAnalyser=micContext.createAnalyser();micAnalyser.fftSize=4096;micAnalyser.smoothingTimeConstant=.62;micSource.connect(micAnalyser);micData=new Uint8Array(micAnalyser.frequencyBinCount);await micContext.resume();mode='mic';$('micInfo').textContent='解析中';setMicButton();updatePlayer();flash('車内音のマイク解析を開始しました')}catch(e){$('micInfo').textContent='開始できません';setMicButton();flash('マイクを利用できません: '+e.message)}}
+function setMicButton(){const b=$('openMic');if(!b)return;const on=mode==='mic';b.textContent=on?'■ 車内音解析を停止':'◎ 車内音スペアナ';b.classList.toggle('primary',on);b.setAttribute('aria-pressed',String(on));}function stopMicrophone(){if(micStream)micStream.getTracks().forEach(t=>t.stop());micStream=null;if(micContext)micContext.close().catch(()=>{});micContext=null;micAnalyser=null;micData=null;mode='audio';$('micInfo').textContent='停止中';setMicButton();updatePlayer()}
 $('startMic').onclick=startMicrophone;$('stopMic').onclick=()=>{stopMicrophone();flash('マイク解析を停止しました')};
 // Real FFT spectrum, logarithmically-spaced bands, with peak hold.
-let lastFrame=0,canvasW=0,canvasH=0;function resizeCanvas(){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;const dpr=Math.min(window.devicePixelRatio||1,2);const w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}cx.setTransform(dpr,0,0,dpr,0,0);canvasW=r.width;canvasH=r.height}
+let lastFrame=0,lastCanvasRender=0,canvasW=0,canvasH=0;function resizeCanvas(){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;const dpr=Math.min(window.devicePixelRatio||1,2);const w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}cx.setTransform(dpr,0,0,dpr,0,0);canvasW=r.width;canvasH=r.height}
 function getLevels(){const useMic=mode==='mic',an=useMic?micAnalyser:analyser,data=useMic?micData:freqData,c=useMic?micContext:ac;if(!an||!data||!c||(!useMic&&(audio.paused||audio.ended)))return spectrumHz.map(()=>0);an.getByteFrequencyData(data);const binHz=c.sampleRate/2/data.length;return spectrumHz.map((f,i)=>{const low=i===0?23:Math.sqrt(f*spectrumHz[i-1]),high=i===spectrumHz.length-1?Math.min(19000,c.sampleRate/2):Math.sqrt(f*spectrumHz[i+1]);const a=Math.max(0,Math.floor(low/binHz)),b=Math.min(data.length-1,Math.ceil(high/binHz));let max=0,sum=0,n=0;for(let k=a;k<=b;k++){max=Math.max(max,data[k]);sum+=data[k];n++}const v=(.60*max+.40*sum/Math.max(1,n))/255;return Math.min(1,Math.max(0,(v-.04)*(useMic?1.6:1.3)))} )}
-function draw(time){requestAnimationFrame(draw);if(!cx)return;const r=canvas.getBoundingClientRect();if(Math.abs(r.width-canvasW)>1||Math.abs(r.height-canvasH)>1||!canvas.width)resizeCanvas();const w=canvasW,h=canvasH;if(!w||!h)return;const dt=Math.min(.1,Math.max(.01,(time-lastFrame)/1000||.016));lastFrame=time;cx.clearRect(0,0,w,h);const bg=cx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#021728');bg.addColorStop(.55,'#051b2c');bg.addColorStop(1,'#010f1b');cx.fillStyle=bg;cx.fillRect(0,0,w,h);const N=spectrumHz.length,gap=Math.max(1.5,w*.0041),bw=(w-7-gap*(N-1))/N,segH=Math.max(2,h/40),segGap=Math.max(1.2,h/75),step=segH+segGap,maxSeg=Math.floor((h-7)/step);const levels=getLevels();for(let i=0;i<N;i++){const v=levels[i],old=smooth[i];smooth[i]=v>old?(old*.39+v*.61):(old*.82+v*.18);if(v<.004)smooth[i]*=.84;const count=Math.min(maxSeg,Math.round(smooth[i]*maxSeg));peaks[i]=Math.max(count,peaks[i]-dt*11);const x=3+i*(bw+gap);for(let s=0;s<maxSeg;s++){const y=h-3-(s+1)*step;cx.fillStyle=s<count?(s/maxSeg>.85?'#a3fbff':s/maxSeg>.58?'#3ff7ff':'#06d5ed'):'#084263';cx.globalAlpha=s<count?1:.28;cx.fillRect(x,y,bw,segH)}cx.globalAlpha=1;const py=h-3-(Math.round(peaks[i])+1)*step;if(peaks[i]>0&&py>=0){cx.fillStyle='#b8ffff';cx.fillRect(x,py,bw,Math.max(1,segH*.55))}}}
+function draw(time){requestAnimationFrame(draw);if(!cx||document.hidden||time-lastCanvasRender<30)return;lastCanvasRender=time;const r=canvas.getBoundingClientRect();if(Math.abs(r.width-canvasW)>1||Math.abs(r.height-canvasH)>1||!canvas.width)resizeCanvas();const w=canvasW,h=canvasH;if(!w||!h)return;const dt=Math.min(.1,Math.max(.01,(time-lastFrame)/1000||.016));lastFrame=time;cx.clearRect(0,0,w,h);const bg=cx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#021728');bg.addColorStop(.55,'#051b2c');bg.addColorStop(1,'#010f1b');cx.fillStyle=bg;cx.fillRect(0,0,w,h);const N=spectrumHz.length,gap=Math.max(1.5,w*.0041),bw=(w-7-gap*(N-1))/N,segH=Math.max(2,h/40),segGap=Math.max(1.2,h/75),step=segH+segGap,maxSeg=Math.floor((h-7)/step);const levels=getLevels();for(let i=0;i<N;i++){const v=levels[i],old=smooth[i];smooth[i]=v>old?(old*.39+v*.61):(old*.82+v*.18);if(v<.004)smooth[i]*=.84;const count=Math.min(maxSeg,Math.round(smooth[i]*maxSeg));peaks[i]=Math.max(count,peaks[i]-dt*11);const x=3+i*(bw+gap);for(let s=0;s<maxSeg;s++){const y=h-3-(s+1)*step;cx.fillStyle=s<count?(s/maxSeg>.85?'#a3fbff':s/maxSeg>.58?'#3ff7ff':'#06d5ed'):'#084263';cx.globalAlpha=s<count?1:.28;cx.fillRect(x,y,bw,segH)}cx.globalAlpha=1;const py=h-3-(Math.round(peaks[i])+1)*step;if(peaks[i]>0&&py>=0){cx.fillStyle='#b8ffff';cx.fillRect(x,py,bw,Math.max(1,segH*.55))}}}
 requestAnimationFrame(draw);window.addEventListener('resize',resizeCanvas);
 // Google Identity Services OAuth2. Client ID, preferred folder only are stored, never access tokens.
 const isAudio=f=>(f.mimeType||'').startsWith('audio/')||/\.(mp3|m4a|aac|wav|flac|ogg|opus)$/i.test(f.name||'');
 function gStatus(msg){$('googleStatus').textContent=msg;$('driveInfo').textContent=msg}
-let gisReady=null;function loadGIS(){if(window.google?.accounts?.oauth2)return Promise.resolve();if(gisReady)return gisReady;gisReady=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=res;s.onerror=()=>rej(Error('Googleログインライブラリを読み込めません'));document.head.append(s)});return gisReady}
-async function googleLogin(){const clientId=$('googleClientId').value.trim();if(!/^[0-9]+-[a-z0-9-]+\.apps\.googleusercontent\.com$/.test(clientId)){gStatus('正しいWebアプリ用クライアントIDを入力してください');return}if(location.protocol!=='https:'){gStatus('Google連携はHTTPS公開ページで使用してください');return}try{localStorage.setItem(DRIVE_CLIENT,clientId);await loadGIS();if(!drive.client||drive.clientId!==clientId){drive.clientId=clientId;drive.client=google.accounts.oauth2.initTokenClient({client_id:clientId,scope:'https://www.googleapis.com/auth/drive.readonly',callback:async r=>{if(r.error){gStatus('ログインに失敗: '+(r.error_description||r.error));return}drive.token=r.access_token||'';gStatus('Googleドライブに接続しました');try{await browse(drive.preferred?.id||'root',drive.preferred?.name||'マイドライブ',true);if(drive.preferred&&driveAuto)await syncPreferred()}catch(e){gStatus('接続後の読み込みエラー: '+e.message)}}})}gStatus('Googleログイン画面を開きます…');drive.client.requestAccessToken({prompt:drive.token?'':'consent'})}catch(e){gStatus('ログインできません: '+e.message)}}
-async function driveFetch(url){if(!drive.token)throw Error('Googleにログインしてください');const resp=await fetch(url,{headers:{Authorization:'Bearer '+drive.token}});if(!resp.ok){let desc='';try{const d=await resp.json();desc=d.error?.message||''}catch(e){}if(resp.status===401)drive.token='';throw Error('Drive API '+resp.status+(desc?' '+desc:''))}return resp}
+let gisReady=null;
+function loadGIS(){if(window.google?.accounts?.oauth2)return Promise.resolve();if(gisReady)return gisReady;gisReady=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=res;s.onerror=()=>rej(Error('Google認証ライブラリを読み込めません'));document.head.append(s)});return gisReady}
+function setQuickDrive(text){const b=$('quickDrive');if(b)b.textContent=text}
+function initDriveTokenClient(clientId){
+ if(!window.google?.accounts?.oauth2)return false;
+ if(drive.client&&drive.clientId===clientId)return true;
+ drive.clientId=clientId;
+ drive.client=google.accounts.oauth2.initTokenClient({
+  client_id:clientId,scope:'https://www.googleapis.com/auth/drive.readonly',
+  callback:async r=>{
+   if(!r||r.error||!r.access_token){
+    driveLastAuthError=(r&&(r.error_description||r.error))||'認証が必要です';
+    gStatus('自動接続できません。画面下の「☁ Drive自動接続」を押してください。');
+    setQuickDrive('☁ Google再接続');return;
+   }
+   drive.token=r.access_token;
+   driveLastAuthError='';
+   try{localStorage.setItem(DRIVE_GRANT,'true')}catch(e){}
+   gStatus('Google Driveに接続しました。音楽フォルダーを取得中…');
+   setQuickDrive('☁ Drive接続済み');
+   await afterDriveConnected();
+  },
+  error_callback:e=>{
+   driveLastAuthError=(e&&(e.message||e.type))||'ブラウザによって自動認証が制限されています';
+   gStatus('Google認証には操作が必要です。「☁ Drive自動接続」を押してください。');
+   setQuickDrive('☁ Google再接続');
+  }
+ });
+ return true;
+}
+function googleLogin(userInitiated=true){
+ const clientId=$('googleClientId').value.trim();
+ if(!/^[0-9]+-[a-z0-9-]+\.apps\.googleusercontent\.com$/.test(clientId)){
+  gStatus('Google OAuthウェブアプリ用クライアントIDを設定してください');
+  if(userInitiated)openDialog('drive');return;
+ }
+ if(location.protocol!=='https:'){
+  gStatus('Google接続はGitHub PagesなどHTTPSの公開URLで利用してください');
+  if(userInitiated)openDialog('drive');return;
+ }
+ try{localStorage.setItem(DRIVE_CLIENT,clientId)}catch(e){}
+ if(!initDriveTokenClient(clientId)){
+  gStatus('Google認証ライブラリを準備しています。読み込み後にもう一度押してください。');
+  loadGIS().then(()=>{initDriveTokenClient(clientId);if(userInitiated)setQuickDrive('☁ 接続の準備完了')}).catch(e=>gStatus('認証ライブラリを読み込めません: '+e.message));
+  return;
+ }
+ try{
+  gStatus(userInitiated?'Google認証を開始します…':'保存済みアカウントで自動接続を試しています…');
+  const granted=(()=>{try{return localStorage.getItem(DRIVE_GRANT)==='true'}catch(e){return false}})();
+  // Google OAuth may require a user gesture. Do not store access or refresh tokens.
+  drive.client.requestAccessToken({prompt:userInitiated?((granted&&!driveLastAuthError)?'':'consent'):''});
+ }catch(e){driveLastAuthError=e.message;gStatus('自動接続にはGoogleの確認が必要です: '+e.message);setQuickDrive('☁ Google再接続')}
+}
+async function findOttocastFolder(){
+ const q=new URLSearchParams({q:"name = 'ottocast' and mimeType = 'application/vnd.google-apps.folder' and trashed = false",fields:'nextPageToken,files(id,name,mimeType)',pageSize:'100'});
+ const resp=await driveFetch('https://www.googleapis.com/drive/v3/files?'+q.toString());
+ const data=await resp.json();return (data.files||[]).filter(f=>f.name.toLowerCase()==='ottocast');
+}
+async function afterDriveConnected(){
+ try{
+  if(!drive.preferred&&driveAuto){
+   const matches=await findOttocastFolder();
+   if(matches.length===1){
+    drive.preferred={id:matches[0].id,name:matches[0].name};
+    try{localStorage.setItem(DRIVE_PREF,JSON.stringify(drive.preferred))}catch(e){}
+    gStatus('音楽フォルダー「ottocast」を見つけました');
+   }else if(matches.length>1){gStatus('ottocastフォルダーが複数あります。設定画面で選択してください')}
+  }
+  if(drive.preferred&&driveAuto){
+   const list=await listDrive(drive.preferred.id);
+   drive.history=[];drive.folder=drive.preferred.id;drive.folderName=drive.preferred.name;drive.items=list;
+   renderDrive();
+   await syncPreferred(driveAutoplay,list);
+  }else{
+   await browse('root','マイドライブ',true);
+   if(!drive.preferred)gStatus('フォルダーを選択し「このフォルダーを登録」を押してください');
+  }
+  renderDrive();
+ }catch(e){gStatus('フォルダーの読み込みに失敗しました: '+e.message);setQuickDrive('☁ Drive再接続')}
+}
+function quickDriveAction(){
+ if(drive.token){
+  if(drive.preferred){syncPreferred(true);return}
+  openDialog('drive');return;
+ }
+ googleLogin(true);
+}
+function startupDriveAutoConnect(){
+ if(location.protocol!=='https:'||!driveAuto||driveLoginAttempted)return;
+ const clientId=$('googleClientId').value.trim();
+ if(!/^[0-9]+-[a-z0-9-]+\.apps\.googleusercontent\.com$/.test(clientId))return;
+ driveLoginAttempted=true;
+ setQuickDrive('☁ 自動接続中…');
+ loadGIS().then(()=>{
+  initDriveTokenClient(clientId);
+  googleLogin(false);
+ }).catch(e=>{gStatus('自動接続できません: '+e.message);setQuickDrive('☁ Google再接続')});
+}
+async function driveFetch(url,options={}){if(!drive.token)throw Error('Googleにログインしてください');const resp=await fetch(url,{...options,headers:{...options.headers,Authorization:'Bearer '+drive.token}});if(!resp.ok){let desc='';try{const d=await resp.json();desc=d.error?.message||''}catch(e){}if(resp.status===401)drive.token='';throw Error('Drive API '+resp.status+(desc?' '+desc:''))}return resp}
 async function listDrive(folder){let page='',all=[];do{const query=new URLSearchParams({q:"'"+folder.replace(/'/g,"\\'")+"' in parents and trashed = false",fields:'nextPageToken,files(id,name,mimeType,size)',pageSize:'1000',orderBy:'folder,name'});if(page)query.set('pageToken',page);const resp=await driveFetch('https://www.googleapis.com/drive/v3/files?'+query);const d=await resp.json();all.push(...(d.files||[]));page=d.nextPageToken||''}while(page&&all.length<5000);return all.filter(f=>f.mimeType==='application/vnd.google-apps.folder'||isAudio(f))}
 async function browse(id,name,reset=false,goBack=false){if(drive.loading)return;drive.loading=true;gStatus('フォルダーを読み込み中…');try{const list=await listDrive(id);if(reset)drive.history=[];else if(goBack)drive.history.pop();else drive.history.push({id:drive.folder,name:drive.folderName});drive.folder=id;drive.folderName=name;drive.items=list;renderDrive();gStatus(`${name}: ${list.filter(isAudio).length}曲 / ${list.filter(f=>f.mimeType==='application/vnd.google-apps.folder').length}フォルダー`)}catch(e){gStatus('フォルダー取得失敗: '+e.message)}finally{drive.loading=false}}
-function importDriveFiles(list){let add=0;for(const f of list.filter(isAudio)){if(!tracks.some(t=>t.driveId===f.id)){appendDrive(f);add++}}renderPlaylist();updatePlayer();return add}
-async function syncPreferred(){if(!drive.preferred||!drive.token)return;try{const files=await listDrive(drive.preferred.id);const count=importDriveFiles(files);gStatus(`${drive.preferred.name}: 新しい曲を${count}曲追加しました`)}catch(e){gStatus('同期できません: '+e.message)}}
-async function getDriveAudio(t){if(!drive.token)throw Error('Googleにログインしてください');const resp=await driveFetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(t.driveId)+'?alt=media');const blob=await resp.blob();if(blob.size===0)throw Error('音声ファイルが空です');t.blob=blob;t.uri=URL.createObjectURL(blob);return t.uri}
-function renderDrive(){$('preferredFolder').textContent=drive.preferred?.name||'なし';$('driveAutoLoad').checked=driveAuto;$('drivePath').textContent=drive.folderName+' / '+drive.items.filter(isAudio).length+'曲';const area=$('driveItems');area.replaceChildren();if(!drive.token){area.textContent='Googleにログインするとフォルダーが表示されます。';return}if(!drive.items.length){area.textContent='このフォルダーに音声ファイルはありません。';return}for(const f of drive.items){const r=document.createElement('div');r.className='fitem';const folder=f.mimeType==='application/vnd.google-apps.folder';const button=document.createElement('button');button.textContent=(folder?'📁 ':'♫ ')+f.name;button.onclick=()=>folder?browse(f.id,f.name):(()=>{appendDrive(f);renderPlaylist();flash('曲を追加しました')})();r.append(button);if(!folder){const add=document.createElement('button');add.className='btn';add.textContent='＋ 追加';add.onclick=()=>{const n=importDriveFiles([f]);flash(n?'曲を追加しました':'登録済みの曲です')};r.append(add)}area.append(r)}}
-$('googleLogin').onclick=googleLogin;$('googleLogout').onclick=()=>{if(drive.token&&window.google?.accounts?.oauth2){try{google.accounts.oauth2.revoke(drive.token,()=>{})}catch(e){}}drive.token='';drive.items=[];gStatus('接続解除しました');renderDrive()};
+function importDriveFiles(list){const byId=new Map(tracks.filter(t=>t.driveId).map(t=>[t.driveId,t]));let add=0;for(const f of list){if(!isAudio(f))continue;const t=byId.get(f.id);if(!t){const newTrack=appendDrive(f);byId.set(f.id,newTrack);add++}else{t.filename=f.name||t.filename;t.fileSize=Number(f.size)||t.fileSize||0}}renderPlaylist();updatePlayer();return add}
+async function syncPreferred(tryPlay=false,knownFiles=null){
+ if(!drive.preferred||!drive.token){gStatus('Googleドライブへ接続してから更新してください');return}
+ try{
+  const files=knownFiles||await listDrive(drive.preferred.id);
+  const count=importDriveFiles(files);
+  gStatus(`${drive.preferred.name}: ${files.filter(isAudio).length}曲（新規${count}曲）`);
+  setQuickDrive('☁ '+drive.preferred.name+' / '+files.filter(isAudio).length+'曲');
+  const ids=new Set(files.filter(isAudio).map(f=>f.id));
+  const first=tracks.findIndex(t=>t.driveId&&ids.has(t.driveId));
+  if(first>=0&&active<0){active=first;updatePlayer();renderPlaylist()}
+  if(tryPlay&&first>=0){
+   // Sound autoplay can be rejected by Android Chrome without a touch gesture.
+   if(audio.paused){
+    await loadTrack(first,true);
+    if(audio.paused){gStatus('曲一覧の読み込み完了。▶を押すと再生できます。')}
+   }
+  }
+ }catch(e){gStatus('曲一覧の更新に失敗: '+e.message)}
+}
+async function getDriveAudio(t,{background=false,serial=loadingSerial}={}){
+ if(t.uri){t.usedAt=Date.now();return t.uri}
+ if(t.pending)return t.pending;
+ if(!drive.token)throw Error('Googleにログインしてください');
+ const ctrl=new AbortController();t.pendingController=ctrl;
+ t.pending=(async()=>{
+  const resp=await driveFetch(mediaUrl(t),{signal:ctrl.signal});
+  const blob=await resp.blob();
+  if(!blob.size)throw Error('音声ファイルが空です');
+  if(!tracks.includes(t))return URL.createObjectURL(blob);
+  t.blob=blob;t.uri=URL.createObjectURL(blob);t.usedAt=Date.now();
+  // 初回だけフル取得が必要な形式でも、次回はメモリキャッシュで即時切り替え。
+  trimDriveCache();
+  return t.uri;
+ })();
+ try{return await t.pending}finally{t.pending=null;t.pendingController=null}
+}
+function renderDrive(){$('preferredFolder').textContent=drive.preferred?.name||'なし';$('driveAutoLoad').checked=driveAuto;$('driveAutoplay').checked=driveAutoplay;$('drivePath').textContent=drive.folderName+' / '+drive.items.filter(isAudio).length+'曲';const area=$('driveItems');area.replaceChildren();if(!drive.token){area.textContent='Googleにログインするとフォルダーが表示されます。';return}if(!drive.items.length){area.textContent='このフォルダーに音声ファイルはありません。';return}for(const f of drive.items){const r=document.createElement('div');r.className='fitem';const folder=f.mimeType==='application/vnd.google-apps.folder';const button=document.createElement('button');button.textContent=(folder?'📁 ':'♫ ')+f.name;button.onclick=()=>folder?browse(f.id,f.name):(()=>{appendDrive(f);renderPlaylist();flash('曲を追加しました')})();r.append(button);if(!folder){const add=document.createElement('button');add.className='btn';add.textContent='＋ 追加';add.onclick=()=>{const n=importDriveFiles([f]);flash(n?'曲を追加しました':'登録済みの曲です')};r.append(add)}area.append(r)}}
+$('googleLogin').onclick=()=>googleLogin(true);$('quickDrive').onclick=quickDriveAction;$('googleLogout').onclick=()=>{if(drive.token&&window.google?.accounts?.oauth2){try{google.accounts.oauth2.revoke(drive.token,()=>{})}catch(e){}}drive.token='';drive.items=[];try{localStorage.removeItem(DRIVE_GRANT)}catch(e){}gStatus('接続解除しました');setQuickDrive('☁ Drive自動接続');renderDrive()};
 $('driveRoot').onclick=()=>browse('root','マイドライブ',true);$('driveBack').onclick=()=>{if(drive.history.length){const last=drive.history[drive.history.length-1];browse(last.id,last.name,false,true)}};
 $('driveOpenUrl').onclick=()=>{const txt=$('driveFolderUrl').value.trim();const m=txt.match(/\/folders\/([a-zA-Z0-9_-]{10,})/)||txt.match(/^([a-zA-Z0-9_-]{10,})$/);if(!m){gStatus('GoogleドライブのフォルダーURLまたはIDを入力してください');return}browse(m[1],'指定したフォルダー',true)};
 $('driveImportAll').onclick=()=>{const n=importDriveFiles(drive.items);flash(n+'曲を一覧に追加しました')};
-$('registerFolder').onclick=()=>{if(!drive.token){gStatus('まずGoogleにログインしてください');return}if(drive.folder==='root'){gStatus('音楽フォルダーを開いてから登録してください');return}drive.preferred={id:drive.folder,name:drive.folderName};try{localStorage.setItem(DRIVE_PREF,JSON.stringify(drive.preferred))}catch(e){}renderDrive();flash('音楽フォルダーを登録しました')};
+$('registerFolder').onclick=()=>{if(!drive.token){gStatus('まずGoogleにログインしてください');return}if(drive.folder==='root'){gStatus('音楽フォルダーを開いてから登録してください');return}drive.preferred={id:drive.folder,name:drive.folderName};try{localStorage.setItem(DRIVE_PREF,JSON.stringify(drive.preferred))}catch(e){}renderDrive();flash('音楽フォルダーを登録しました');if(driveAuto)syncPreferred(false)};
 $('forgetFolder').onclick=()=>{drive.preferred=null;try{localStorage.removeItem(DRIVE_PREF)}catch(e){}renderDrive();flash('フォルダー登録を解除しました（曲は削除しません）')};
-$('refreshFolder').onclick=syncPreferred;$('driveAutoLoad').onchange=e=>{driveAuto=e.target.checked;try{localStorage.setItem(DRIVE_AUTO,String(driveAuto))}catch(x){}};
+$('refreshFolder').onclick=()=>syncPreferred(false);$('driveAutoLoad').onchange=e=>{driveAuto=e.target.checked;try{localStorage.setItem(DRIVE_AUTO,String(driveAuto))}catch(x){}};$('driveAutoplay').onchange=e=>{driveAutoplay=e.target.checked;try{localStorage.setItem(DRIVE_AUTOPLAY,String(driveAutoplay))}catch(x){}};
 // Preload Google script while normal playback remains usable offline.
-if(location.protocol==='https:')loadGIS().catch(()=>{});
+if(location.protocol==='https:'){loadGIS().catch(()=>{});window.addEventListener('load',startupDriveAutoConnect)}
 if('mediaSession'in navigator){try{for(const [act,fn] of [['play',play],['pause',()=>audio.pause()],['nexttrack',()=>next(1)],['previoustrack',()=>next(-1)]])navigator.mediaSession.setActionHandler(act,fn)}catch(e){}}
 if('serviceWorker'in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 setVolume(volume);updatePlayer();renderPlaylist();renderEQ();renderDrive();loadStored();
