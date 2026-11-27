@@ -187,7 +187,7 @@ button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button
 </div><div class="offline-banner" id="offlineBanner" role="status"><span><strong>♪ OFFLINE</strong> <span id="offlineSummary">端末内に一括保存すると次回からGoogleログインなしで再生できます</span></span><span class="offline-progress"><span id="offlineBar"></span></span><button class="btn primary" id="offlineSyncBtn" type="button">⬇ Driveの全曲を保存</button><button class="btn" hidden="" id="offlineCancelBtn" type="button">キャンセル</button></div><nav aria-label="プレーヤーの操作" class="toolbar"><button class="btn primary" id="pickFiles">＋ 音楽を追加</button><button class="btn" id="openPlaylist">☷ 曲一覧・保存</button><button class="btn" id="openEq">▥ 11 BAND EQ</button><button class="btn primary" id="quickDrive" title="登録済みottocastフォルダーに接続して再生">☁ Drive自動接続</button><button class="btn" id="openDrive">☁ 設定</button><button aria-pressed="false" class="btn" id="openMic" title="車内スピーカーから鳴る音をマイクで解析。Bluetooth信号自体を直接取得する機能ではありません">◎ 車内音スペアナ</button><button class="btn" id="runDemo">♫ 動作デモ</button><button class="btn" id="fullscreen">⛶ 全画面</button></nav><div class="hint" id="hint">Google Driveから一括保存した曲は、次回からオフライン再生できます。USB/SDへの直接保存は対応ブラウザのみです。</div></div>
 <div aria-hidden="true" class="view-panel" id="radioView">
 <section aria-label="Pioneer風ネットラジオプレーヤー" class="network-shell">
-<div class="network-caption"><h2>📻 PIONEER STYLE NETWORK RADIO</h2><p>ボタンで音楽プレーヤーと切り替えて使えます</p></div>
+<div class="network-caption"><h2>📻 PIONEER STYLE NETWORK RADIO  <small style="color:#8eb7c9;font-size:10px">v2.2 / 自動再接続</small></h2><p>ボタンで音楽プレーヤーと切り替えて使えます</p></div>
 <div class="network-radio-face">
 <img alt="Pioneer風ネットラジオプレーヤー" src="network-radio-face.png"/>
 <div aria-live="polite" class="network-display">
@@ -868,11 +868,28 @@ function radioLoad(){
     const savedId=localStorage.getItem(RADIO_SELECTED_KEY);
     const pos=radioAll().findIndex(s=>s.id===savedId);
     if(pos>=0)radioIndex=pos;
-    const sv=Number(localStorage.getItem(RADIO_VOLUME_KEY));
+    const savedVolume=localStorage.getItem(RADIO_VOLUME_KEY);
+    const sv=savedVolume===null?NaN:Number(savedVolume);
     radioAudio.volume=Number.isFinite(sv)?Math.max(0,Math.min(1,sv/100)):.6;
   }catch(e){radioAudio.volume=.6}
 }
 function radioSetMessage(msg){$('radioMessage').textContent=msg}
+// ERROR was previously a single message for every source failure. Keep the
+// station library and OAuth / offline data untouched; explain what the browser knows.
+function radioMediaErrorDescription(e){
+  const m=radioAudio.error;
+  if(m&&m.code===2)return '通信エラーです。回線・配信サーバー・接続制限を確認してください（MEDIA_ERR_NETWORK / 2）';
+  if(m&&m.code===3)return '音声データをデコードできません。端末の音声形式対応を確認してください（MEDIA_ERR_DECODE / 3）';
+  if(m&&m.code===4)return '音声ソースを開けません。URLの変更・404/403・地域制限・非対応形式の可能性があります（MEDIA_ERR_SRC_NOT_SUPPORTED / 4）';
+  if(m&&m.code===1)return '音声読み込みが中断されました（MEDIA_ERR_ABORTED / 1）';
+  const name=e&&e.name?String(e.name):'';
+  if(name==='NotAllowedError')return '端末が自動再生を制限しています。再生ボタンを押して試してください。';
+  if(name==='NotSupportedError')return '配信URLまたは音声形式がブラウザに対応していません。';
+  if(name==='AbortError')return '局の切替や読み込みが中断されました。もう一度再生してください。';
+  if(name==='SecurityError')return 'ブラウザがアクセスを制限しています（セキュリティエラー）。';
+  return '接続に失敗しました。URL、ネット接続、端末対応形式を確認してください。';
+}
+
 function radioClock(){const d=new Date();const hh=String(d.getHours()).padStart(2,'0');const mm=String(d.getMinutes()).padStart(2,'0');$('netClock').textContent=hh+':'+mm}
 function radioUpdateUI(){
   const stations=radioAll(), cur=radioCurrent();
@@ -893,28 +910,77 @@ function radioUpdateUI(){
   $('radioPlay').textContent=radioState==='playing'?'Ⅱ 一時停止':'▶ 再生';
 }
 function radioSetState(state,msg){radioState=state; if(msg)radioSetMessage(msg); radioUpdateUI();}
-function radioVolumeSet(v){radioAudio.volume=Math.max(0,Math.min(1,(Number(v)||0)/100)); radioSave(); radioUpdateUI()}
-function radioPause(silent){radioReqSerial++; radioAudio.pause(); radioSetState('paused', silent?'':'ラジオを一時停止しました');}
-function radioStop(silent){radioReqSerial++; radioAudio.pause(); radioAudio.removeAttribute('src'); radioAudio.load(); delete radioAudio.dataset.stationId; radioSetState('standby', silent?'':'ラジオを停止しました');}
-async function radioPlay(){
-  const cur=radioCurrent(); if(!cur){radioSetState('error','ラジオ局を選択してください');return}
-  const serial=++radioReqSerial;
-  try{
-    if(audio && !audio.paused) audio.pause();
-  }catch(e){}
-  radioSetState('buffering','接続しています: '+cur.name);
-  try{
-    if(radioAudio.dataset.stationId!==cur.id || !radioAudio.currentSrc){
-      radioAudio.pause(); radioAudio.src=cur.url; radioAudio.dataset.stationId=cur.id; radioAudio.load();
+// v2.2: Diagnose each station and retry historically used SomaFM relay hostnames.
+// The alternative hosts have NOT been live verified. Do not change working KEXP.
+const RADIO_FALLBACK_VERSION='2.2';
+const RADIO_FALLBACK_PREF='pioneer-radio-last-good-host-v2';
+const RADIO_TIMEOUT_MS=9000;
+let radioAttempt=null;
+function radioHost(url){try{return new URL(url).hostname}catch(e){return 'unknown'}}
+function radioCandidates(station){
+  const all=[station.url];
+  const m=String(station.url||'').match(/^https:\/\/ice[0-9]+\.somafm\.com(\/[^?#]+(?:\?[^#]*)?)$/i);
+  if(m){
+    for(const host of ['ice1.somafm.com','ice2.somafm.com','ice4.somafm.com']){
+      const url='https://'+host+m[1];if(!all.includes(url))all.push(url);
     }
-    await radioAudio.play();
-    if(serial!==radioReqSerial) return;
-    radioSetState('playing', cur.name+' を再生中');
-  }catch(e){ if(serial!==radioReqSerial) return; radioSetState('error','再生できません。URL・接続・音声形式を確認してください。'); }
+  }
+  const distinct=[...new Set(all)];
+  // Try the relay which succeeded previously for this same station first.
+  try{const pref=JSON.parse(localStorage.getItem(RADIO_FALLBACK_PREF)||'{}');const saved=pref[station.id];
+    const idx=distinct.findIndex(u=>radioHost(u)===saved);if(idx>0){distinct.unshift(distinct.splice(idx,1)[0])}
+  }catch(e){}
+  return distinct;
 }
-function radioToggle(){ if(!radioAudio.paused) radioPause(); else radioPlay(); }
-function radioSelect(index,autoplay){ const all=radioAll(); if(!all.length) return; radioIndex=((index%all.length)+all.length)%all.length; radioAudio.pause(); radioAudio.removeAttribute('src'); radioAudio.load(); delete radioAudio.dataset.stationId; radioReqSerial++; radioSave(); radioSetState('standby', all[radioIndex].name+' を選択しました'); if(autoplay) radioPlay(); }
-function radioShift(delta){ radioSelect(radioIndex+delta, !radioAudio.paused || radioState==='buffering'); }
+function radioCancelAttempt(){if(radioAttempt?.timer)clearTimeout(radioAttempt.timer);radioAttempt=null}
+function radioSaveWorkingHost(station,url){
+  try{const prefs=JSON.parse(localStorage.getItem(RADIO_FALLBACK_PREF)||'{}');prefs[station.id]=radioHost(url);localStorage.setItem(RADIO_FALLBACK_PREF,JSON.stringify(prefs))}catch(e){}
+}
+function radioTryNext(attempt,at,reason){
+  if(!attempt||attempt!==radioAttempt||attempt.serial!==radioReqSerial||at!==attempt.index||attempt.finished)return;
+  if(attempt.advanceFor===at)return;
+  attempt.advanceFor=at;
+  if(attempt.timer){clearTimeout(attempt.timer);attempt.timer=null}
+  attempt.failures.push(radioHost(attempt.urls[at])+' : '+reason);
+  if(at+1>=attempt.urls.length){
+    attempt.finished=true;
+    const summary=attempt.failures.map((f,i)=>(i+1)+'. '+f).join(' / ');
+    radioCancelAttempt();
+    radioSetState('error','全'+attempt.urls.length+'経路で失敗。'+summary+'。KEXPが再生できる場合、局の配信先が原因の可能性があります。');
+    return;
+  }
+  setTimeout(()=>{if(attempt!==radioAttempt||attempt.serial!==radioReqSerial)return;radioTrySource(attempt,at+1)},120);
+}
+function radioTrySource(attempt,at){
+  if(attempt!==radioAttempt||attempt.serial!==radioReqSerial)return;
+  if(attempt.timer)clearTimeout(attempt.timer);
+  attempt.index=at;attempt.advanceFor=-1;attempt.finished=false;
+  const url=attempt.urls[at];
+  radioSetState('buffering','接続中 '+(at+1)+'/'+attempt.urls.length+'：'+radioHost(url));
+  try{
+    radioAudio.pause();
+    radioAudio.src=url;
+    radioAudio.dataset.stationId=attempt.station.id;
+    radioAudio.load();
+    attempt.timer=setTimeout(()=>radioTryNext(attempt,at,'接続待ち9秒でタイムアウト'),RADIO_TIMEOUT_MS);
+    const promise=radioAudio.play();
+    if(promise && typeof promise.catch==='function')promise.catch(e=>radioTryNext(attempt,at,radioMediaErrorDescription(e)));
+  }catch(e){radioTryNext(attempt,at,radioMediaErrorDescription(e))}
+}
+function radioVolumeSet(v){radioAudio.volume=Math.max(0,Math.min(1,(Number(v)||0)/100)); radioSave(); radioUpdateUI()}
+function radioPause(silent){radioReqSerial++;radioCancelAttempt();radioAudio.pause();radioSetState('paused',silent?'':'ラジオを一時停止しました')}
+function radioStop(silent){radioReqSerial++;radioCancelAttempt();radioAudio.pause();radioAudio.removeAttribute('src');radioAudio.load();delete radioAudio.dataset.stationId;radioSetState('standby',silent?'':'ラジオを停止しました')}
+function radioPlay(){
+  const station=radioCurrent();if(!station){radioSetState('error','ラジオ局を選択してください');return}
+  const serial=++radioReqSerial;radioCancelAttempt();
+  try{if(audio&&!audio.paused)audio.pause()}catch(e){}
+  const attempt={serial,station,urls:radioCandidates(station),index:-1,advanceFor:-1,finished:false,failures:[],timer:null};
+  radioAttempt=attempt;
+  radioTrySource(attempt,0);
+}
+function radioToggle(){if(!radioAudio.paused&&radioState==='playing')radioPause();else radioPlay()}
+function radioSelect(index,autoplay){const all=radioAll();if(!all.length)return;radioReqSerial++;radioCancelAttempt();radioIndex=((index%all.length)+all.length)%all.length;radioAudio.pause();radioAudio.removeAttribute('src');radioAudio.load();delete radioAudio.dataset.stationId;radioSave();radioSetState('standby',all[radioIndex].name+' を選択しました');if(autoplay)radioPlay()}
+function radioShift(delta){radioSelect(radioIndex+delta,!radioAudio.paused||radioState==='buffering')}
 radioLoad(); radioClock(); setInterval(()=>{radioClock(); netProgressTick=(netProgressTick+7)%80; if(radioState==='playing') radioUpdateUI()},1200); radioUpdateUI();
 $('radioStations').addEventListener('change',e=>radioSelect(Number(e.target.value), radioState==='playing'||radioState==='buffering'));
 $('radioPlay').addEventListener('click',radioToggle);
@@ -940,10 +1006,25 @@ $('radioDelete').addEventListener('click',()=>{
   if(!confirm('登録局「'+cur.name+'」を削除しますか？')) return;
   radioStop(true); radioCustom=radioCustom.filter(x=>x.id!==cur.id); radioIndex=0; radioSave(); radioSetState('standby','登録局を削除しました');
 });
-radioAudio.addEventListener('waiting',()=>radioSetState('buffering','ネットラジオを受信中です…'));
-radioAudio.addEventListener('playing',()=>radioSetState('playing',(radioCurrent()?.name||'ラジオ')+' を再生中'));
+radioAudio.addEventListener('waiting',()=>{
+  if(radioAttempt)radioSetState('buffering','受信待ち '+(radioAttempt.index+1)+'/'+radioAttempt.urls.length+'：'+radioHost(radioAttempt.urls[radioAttempt.index]));
+  else if(radioState==='playing')radioSetState('buffering','再バッファリング中です…');
+});
+radioAudio.addEventListener('playing',()=>{
+  const a=radioAttempt;
+  if(a && a.serial===radioReqSerial){
+    if(a.timer)clearTimeout(a.timer);
+    radioSaveWorkingHost(a.station,a.urls[a.index]);
+    radioCancelAttempt();
+  }
+  radioSetState('playing',(radioCurrent()?.name||'ラジオ')+' を再生中 '+(radioAudio.currentSrc?'('+radioHost(radioAudio.currentSrc)+')':''));
+});
 radioAudio.addEventListener('pause',()=>{if(radioState==='playing')radioSetState('paused','ラジオを一時停止しました')});
-radioAudio.addEventListener('error',()=>{if(radioAudio.getAttribute('src'))radioSetState('error','この配信URLは再生できないか、端末が対応していません')});
+radioAudio.addEventListener('error',()=>{
+  const a=radioAttempt;
+  if(a){radioTryNext(a,a.index,radioMediaErrorDescription(null));return}
+  if(radioAudio.getAttribute('src'))radioSetState('error',radioMediaErrorDescription(null));
+});
 radioAudio.addEventListener('ended',()=>radioSetState('standby','このストリームは終了しました'));
 
 // ---------- Optional stations from open Radio Browser directory ----------
