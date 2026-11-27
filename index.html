@@ -167,6 +167,9 @@ button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button
 .network-controls .radio-genre-search:disabled{opacity:.56;cursor:wait}
 @media (max-width:900px){.network-controls .radio-genre-search{padding:6px 9px;font-size:10px;min-height:34px}}
 
+
+.radio-verifyline{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:11px;padding:7px 0 4px}
+.radio-verifyline a{color:#bce7fa;text-decoration:underline;overflow-wrap:anywhere}.radio-verifyline .btn{min-height:29px;font-size:11px;padding:5px 10px}
 </style>
 </head>
 <body>
@@ -187,7 +190,7 @@ button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button
 </div><div class="offline-banner" id="offlineBanner" role="status"><span><strong>♪ OFFLINE</strong> <span id="offlineSummary">端末内に一括保存すると次回からGoogleログインなしで再生できます</span></span><span class="offline-progress"><span id="offlineBar"></span></span><button class="btn primary" id="offlineSyncBtn" type="button">⬇ Driveの全曲を保存</button><button class="btn" hidden="" id="offlineCancelBtn" type="button">キャンセル</button></div><nav aria-label="プレーヤーの操作" class="toolbar"><button class="btn primary" id="pickFiles">＋ 音楽を追加</button><button class="btn" id="openPlaylist">☷ 曲一覧・保存</button><button class="btn" id="openEq">▥ 11 BAND EQ</button><button class="btn primary" id="quickDrive" title="登録済みottocastフォルダーに接続して再生">☁ Drive自動接続</button><button class="btn" id="openDrive">☁ 設定</button><button aria-pressed="false" class="btn" id="openMic" title="車内スピーカーから鳴る音をマイクで解析。Bluetooth信号自体を直接取得する機能ではありません">◎ 車内音スペアナ</button><button class="btn" id="runDemo">♫ 動作デモ</button><button class="btn" id="fullscreen">⛶ 全画面</button></nav><div class="hint" id="hint">Google Driveから一括保存した曲は、次回からオフライン再生できます。USB/SDへの直接保存は対応ブラウザのみです。</div></div>
 <div aria-hidden="true" class="view-panel" id="radioView">
 <section aria-label="Pioneer風ネットラジオプレーヤー" class="network-shell">
-<div class="network-caption"><h2>📻 PIONEER STYLE NETWORK RADIO  <small style="color:#8eb7c9;font-size:10px">v2.2 / 自動再接続</small></h2><p>ボタンで音楽プレーヤーと切り替えて使えます</p></div>
+<div class="network-caption"><h2>📻 PIONEER STYLE NETWORK RADIO  <small style="color:#8eb7c9;font-size:10px">v2.3 / 他社局検索・再生判定</small></h2><p>ボタンで音楽プレーヤーと切り替えて使えます</p></div>
 <div class="network-radio-face">
 <img alt="Pioneer風ネットラジオプレーヤー" src="network-radio-face.png"/>
 <div aria-live="polite" class="network-display">
@@ -204,15 +207,16 @@ button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button
 </div>
 <div class="network-controls">
 <select aria-label="ネットラジオ局を選ぶ" id="radioStations"></select>
-<button class="btn radio-genre-search" id="radioDiscoverHipHop" type="button" title="公開ディレクトリからオールドスクール・HIP-HOP系のラジオ局を探して登録">＋ OLD SCHOOL HIP-HOP</button>
-<button class="btn radio-genre-search" id="radioDiscoverRnb" type="button" title="公開ディレクトリからR&B・SOUL系のラジオ局を探して登録">＋ R&B / SOUL</button>
+<button class="btn radio-genre-search" id="radioDiscoverHipHop" type="button" title="公開ディレクトリからオールドスクール・HIP-HOP系のラジオ局を探して登録">＋ 他社HIP-HOP局</button>
+<button class="btn radio-genre-search" id="radioDiscoverRnb" type="button" title="公開ディレクトリからR&B・SOUL系のラジオ局を探して登録">＋ 他社R&B / SOUL局</button>
 <button class="btn" id="radioPrev">⏮ 前局</button>
 <button class="btn primary" id="radioPlay">▶ 再生</button>
 <button class="btn" id="radioStop">■ 停止</button>
 <button class="btn" id="radioNext">次局 ⏭</button>
 <label class="radio-vol">VOL <input id="radioVolume" max="100" min="0" step="1" type="range" value="60"/><output id="radioVolumeValue">60</output></label>
 </div>
-<div class="radio-panel-note" id="radioMessage">局を選んで「再生」を押してください。音楽プレーヤーとは別画面で切り替えて使用できます。</div>
+<div class="radio-panel-note" id="radioMessage">KEXPは動作確認済み。ほかの局は再生に成功した場合だけ「✓」と記録します。</div>
+<div class="radio-verifyline"><a id="radioDirectLink" target="_blank" rel="noopener noreferrer" href="https://kexp.streamguys1.com/kexp128.mp3">選択中の配信URLを直接開いて確認</a><button class="btn" id="radioNextUntested" type="button">次の未確認局へ</button></div>
 <details class="radio-panel-settings"><summary>＋ ネットラジオ局の追加・管理（直接ストリームURL）</summary>
 <div class="inner">
 <div>HTTPSの直接ストリームURL（MP3 / AAC など）を登録できます。radiko・Spotifyなど、ログインや専用アプリが必要なサービスのURLをそのまま再生する機能ではありません。</div>
@@ -835,6 +839,12 @@ const radioAudio=$('radioAudio');
 const RADIO_STATIONS_KEY='pioneer-network-radio-stations-v2';
 const RADIO_SELECTED_KEY='pioneer-network-radio-selected-v2';
 const RADIO_VOLUME_KEY='pioneer-network-radio-volume-v2';
+const RADIO_TEST_RESULTS_KEY='pioneer-radio-play-results-v1';
+let radioTestResults={};
+try{const r=JSON.parse(localStorage.getItem(RADIO_TEST_RESULTS_KEY)||'{}');if(r&&typeof r==='object'&&!Array.isArray(r))radioTestResults=r}catch(e){}
+function radioTestRecord(s,good){if(!s||!s.url)return;radioTestResults[s.url]={good:!!good,at:Date.now()};try{localStorage.setItem(RADIO_TEST_RESULTS_KEY,JSON.stringify(radioTestResults))}catch(e){}}
+function radioTestSymbol(s){const r=s&&radioTestResults[s.url];return r?(r.good?'✓ ':'× '):'? '}
+
 const RADIO_BUILTINS=[
   // The streams below are historically public HTTPS MP3 feeds; live availability is not guaranteed.
   // 7 Inch Soul is vintage soul/R&B; Beat Blender is downbeat/trip-hop, not a 90s rap-only station.
@@ -894,7 +904,7 @@ function radioClock(){const d=new Date();const hh=String(d.getHours()).padStart(
 function radioUpdateUI(){
   const stations=radioAll(), cur=radioCurrent();
   const sel=$('radioStations'); sel.replaceChildren();
-  stations.forEach((s,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=(i+1)+'. '+s.name;sel.append(o)});
+  stations.forEach((s,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=radioTestSymbol(s)+(i+1)+'. '+s.name;sel.append(o)});
   sel.value=String(radioIndex);
   $('radioVolume').value=String(Math.round(radioAudio.volume*100));
   $('radioVolumeValue').textContent=$('radioVolume').value;
@@ -904,6 +914,7 @@ function radioUpdateUI(){
   $('netTrackTitle').textContent=cur?(cur.info||'Internet Radio'):'Select a station';
   $('netSourceLabel').textContent='Internet Radio';
   $('netRightLabel').textContent=cur?('P'+String(radioIndex+1).padStart(2,'0')):'NET';
+  $('radioDirectLink').href=cur&&radioUrlOk(cur.url)?cur.url:'https://kexp.streamguys1.com/kexp128.mp3';
   $('netStateLabel').textContent=radioState==='playing'?'▶ PLAYING':radioState==='buffering'?'◌ CONNECTING':radioState==='paused'?'Ⅱ PAUSED':radioState==='error'?'ERROR':'■ STANDBY';
   $('netProgressBar').style.width=(radioState==='playing' ? String(12+(netProgressTick%70)) : radioState==='buffering' ? '24' : '42') + '%';
   $('netElapsed').textContent=radioState==='playing'?'LIVE':radioState==='buffering'?'BUF':'LIVE';
@@ -946,6 +957,7 @@ function radioTryNext(attempt,at,reason){
     attempt.finished=true;
     const summary=attempt.failures.map((f,i)=>(i+1)+'. '+f).join(' / ');
     radioCancelAttempt();
+    radioTestRecord(attempt.station,false);
     radioSetState('error','全'+attempt.urls.length+'経路で失敗。'+summary+'。KEXPが再生できる場合、局の配信先が原因の可能性があります。');
     return;
   }
@@ -1015,6 +1027,7 @@ radioAudio.addEventListener('playing',()=>{
   if(a && a.serial===radioReqSerial){
     if(a.timer)clearTimeout(a.timer);
     radioSaveWorkingHost(a.station,a.urls[a.index]);
+    radioTestRecord(a.station,true);
     radioCancelAttempt();
   }
   radioSetState('playing',(radioCurrent()?.name||'ラジオ')+' を再生中 '+(radioAudio.currentSrc?'('+radioHost(radioAudio.currentSrc)+')':''));
@@ -1023,7 +1036,7 @@ radioAudio.addEventListener('pause',()=>{if(radioState==='playing')radioSetState
 radioAudio.addEventListener('error',()=>{
   const a=radioAttempt;
   if(a){radioTryNext(a,a.index,radioMediaErrorDescription(null));return}
-  if(radioAudio.getAttribute('src'))radioSetState('error',radioMediaErrorDescription(null));
+  if(radioAudio.getAttribute('src')){radioTestRecord(radioCurrent(),false);radioSetState('error',radioMediaErrorDescription(null));}
 });
 radioAudio.addEventListener('ended',()=>radioSetState('standby','このストリームは終了しました'));
 
@@ -1055,7 +1068,8 @@ function radioDirectoryStream(s){
   if(!/^https:\/\/[^\s]+$/i.test(url))return '';
   if(/\.(m3u8|pls|m3u|asx|xspf)(?:[?#]|$)/i.test(url))return '';
   const codec=String(s.codec||'').toUpperCase();
-  if(codec && !/MP3|AAC|MPEG/.test(codec))return '';
+  if(codec && !/MP3|MPEG/.test(codec))return '';
+  try{if(/(^|\.)somafm\.com$/i.test(new URL(url).hostname))return ''}catch(e){return ''}
   if(s.lastcheckok===0 || s.lastcheckok==='0')return '';
   return url;
 }
@@ -1110,7 +1124,7 @@ async function radioDiscover(genre){
         radioCustom.push({
           id:'directory-'+String(s.stationuuid||Date.now()+'-'+added),
           name:String(s.name||'Radio').trim().slice(0,100),
-          info:'Radio Browser / '+String(s.tags||name).slice(0,95),
+          info:'他社配信 / '+String(s.tags||name).slice(0,95),
           url,codec:String(s.codec||'MP3').toUpperCase().slice(0,12)
         });
         added++;
@@ -1121,7 +1135,7 @@ async function radioDiscover(genre){
     if(added>0){
       radioIndex=radioAll().length-added;
       radioSave();
-      radioSetState('standby',name+' の候補を '+added+'局追加しました。局を選んで再生してください。再生可否は配信元によります。');
+      radioSetState('standby',name+' のSomaFM以外の候補を '+added+'局追加しました。実機で再生できた局のみ✓で記録します。');
     }else if(!hadResponse){
       radioSetMessage('海外局の検索に接続できませんでした。ネット接続と端末のブラウザをご確認ください。');
     }else{
@@ -1130,6 +1144,7 @@ async function radioDiscover(genre){
   }catch(e){radioSetMessage('海外局の検索に失敗しました。通信状態を確認してください。')}
   finally{radioDiscoveryBusy=false;btnA.disabled=btnB.disabled=false}
 }
+$('radioNextUntested').addEventListener('click',()=>{const arr=radioAll();if(!arr.length)return;for(let n=1;n<=arr.length;n++){const i=(radioIndex+n)%arr.length;if(!radioTestResults[arr[i].url] || radioTestResults[arr[i].url].good){radioSelect(i,false);radioSetMessage('局を選択しました。▶ 再生で確認してください。');return}}radioSetMessage('候補を使い切りました。「他社HIP-HOP局」「他社R&B/SOUL局」から検索してください。')});
 $('radioDiscoverHipHop').addEventListener('click',()=>radioDiscover('hiphop'));
 $('radioDiscoverRnb').addEventListener('click',()=>radioDiscover('rnb'));
 
