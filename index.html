@@ -174,6 +174,18 @@ button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button
 .radio-mode-version{display:inline-block;font:700 11px Consolas,monospace;letter-spacing:.04em;color:#ade1f2;border:1px solid #4c7f91;border-radius:7px;padding:7px 8px;white-space:nowrap}
 .radio-verifyline{flex-wrap:wrap;gap:8px}
 @media(max-height:520px) and (orientation:landscape){.radio-mode-version{font-size:9px;padding:5px 6px}#radioFallbackManual{padding:5px 7px}}
+
+/* v2.5: Direct-navigation fallback and experimental document iframe. */
+.radio-native-fallback {margin-top:10px; padding:11px 13px; border:1px solid rgba(107,183,222,.38); border-radius:10px; background:rgba(10,25,36,.78); color:#c2dce9; font-size:12px;line-height:1.6}
+.radio-native-fallback strong{color:#e8faff}
+.radio-native-fallback summary{cursor:pointer; font-weight:800; color:#95e3ff; padding:4px 0; touch-action:manipulation}
+.radio-native-fallback .native-controls{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0}
+.radio-native-fallback .native-controls .btn{min-height:39px}
+.radio-native-fallback iframe{display:block; width:100%; height:130px; background:#0b1117; border:1px solid #527c91; border-radius:7px; margin-top:8px}
+.radio-native-fallback iframe:not([src]){display:none}
+.radio-direct-hint{font-size:12px; color:#c8dbe6; padding:7px 2px 0; line-height:1.55}
+.radio-direct-hint a{color:#9fe3ff}
+
 </style>
 </head>
 <body>
@@ -194,7 +206,7 @@ button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button
 </div><div class="offline-banner" id="offlineBanner" role="status"><span><strong>♪ OFFLINE</strong> <span id="offlineSummary">端末内に一括保存すると次回からGoogleログインなしで再生できます</span></span><span class="offline-progress"><span id="offlineBar"></span></span><button class="btn primary" id="offlineSyncBtn" type="button">⬇ Driveの全曲を保存</button><button class="btn" hidden="" id="offlineCancelBtn" type="button">キャンセル</button></div><nav aria-label="プレーヤーの操作" class="toolbar"><button class="btn primary" id="pickFiles">＋ 音楽を追加</button><button class="btn" id="openPlaylist">☷ 曲一覧・保存</button><button class="btn" id="openEq">▥ 11 BAND EQ</button><button class="btn primary" id="quickDrive" title="登録済みottocastフォルダーに接続して再生">☁ Drive自動接続</button><button class="btn" id="openDrive">☁ 設定</button><button aria-pressed="false" class="btn" id="openMic" title="車内スピーカーから鳴る音をマイクで解析。Bluetooth信号自体を直接取得する機能ではありません">◎ 車内音スペアナ</button><button class="btn" id="runDemo">♫ 動作デモ</button><button class="btn" id="fullscreen">⛶ 全画面</button></nav><div class="hint" id="hint">Google Driveから一括保存した曲は、次回からオフライン再生できます。USB/SDへの直接保存は対応ブラウザのみです。</div></div>
 <div aria-hidden="true" class="view-panel" id="radioView">
 <section aria-label="Pioneer風ネットラジオプレーヤー" class="network-shell">
-<div class="network-caption"><h2>📻 PIONEER STYLE NETWORK RADIO  <small style="color:#8eb7c9;font-size:10px">v2.3 / 他社局検索・再生判定</small></h2><p>ボタンで音楽プレーヤーと切り替えて使えます</p></div>
+<div class="network-caption"><h2>📻 PIONEER STYLE NETWORK RADIO  <small style="color:#8eb7c9;font-size:10px">v2.5 / Chrome直接再生対応</small></h2><p>ボタンで音楽プレーヤーと切り替えて使えます</p></div>
 <div class="network-radio-face">
 <img alt="Pioneer風ネットラジオプレーヤー" src="network-radio-face.png"/>
 <div aria-live="polite" class="network-display">
@@ -217,10 +229,20 @@ button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button
 <button class="btn primary" id="radioPlay">▶ 再生</button>
 <button class="btn" id="radioStop">■ 停止</button><button class="btn" id="radioFallbackManual" type="button" title="簡易再生できないときだけ旧方式で配信先を切り替えます">↻ 別経路で試す</button>
 <button class="btn" id="radioNext">次局 ⏭</button>
+<button class="btn" id="radioChromeDirect" type="button" title="URLをChromeで直接開きます。再生中はこのページを離れます。">↗ Chromeで直接再生</button>
 <label class="radio-vol">VOL <input id="radioVolume" max="100" min="0" step="1" type="range" value="60"/><output id="radioVolumeValue">60</output></label>
 </div>
-<div class="radio-panel-note" id="radioMessage">v2.4 / 簡易再生方式：通常再生は配信先を自動切替しません。音が出ない場合は「別経路で試す」または「配信URLを直接開く」で確認してください。</div>
-<div class="radio-verifyline"><span class="radio-mode-version">NET RADIO v2.4 / SIMPLE</span><a id="radioDirectLink" target="_blank" rel="noopener noreferrer" href="https://kexp.streamguys1.com/kexp128.mp3">選択中の配信URLを直接開いて確認</a><button class="btn" id="radioNextUntested" type="button">次の未確認局へ</button></div>
+<div class="radio-panel-note" id="radioMessage">v2.5 / KEXPなどはアプリ内再生。SomaFMは「Chromeで直接再生」を使います。Chrome再生中はブラウザの戻る操作でこの画面へ戻れます。</div>
+
+<div class="radio-direct-hint" id="radioDirectHint" aria-live="polite">SomaFMはブラウザで直接開く方式が利用できます。Chromeでの再生中は、アプリ内の音量・停止ボタンでは操作できません。</div>
+<details class="radio-native-fallback" id="radioNativeDetails">
+  <summary>画面内のブラウザ再生も試す（実験機能）</summary>
+  <div>直接URLを開いたときの表示方法を、この画面内の枠で試します。端末によっては再生できません。成功・失敗はアプリから自動判定できません。</div>
+  <div class="native-controls"><button class="btn" type="button" id="radioFramePlay">▶ 画面内で開く</button><button class="btn" type="button" id="radioFrameStop">■ 画面内再生を閉じる</button></div>
+  <iframe title="選択中のラジオ局のブラウザ直接再生（試験）" id="radioNativeFrame" allow="autoplay"></iframe>
+</details>
+
+<div class="radio-verifyline"><span class="radio-mode-version">NET RADIO v2.5 / DIRECT</span><a id="radioDirectLink" target="_blank" rel="noopener noreferrer" href="https://kexp.streamguys1.com/kexp128.mp3">選択中の配信URLを直接開いて確認</a><button class="btn" id="radioNextUntested" type="button">次の未確認局へ</button></div>
 <details class="radio-panel-settings"><summary>＋ ネットラジオ局の追加・管理（直接ストリームURL）</summary>
 <div class="inner">
 <div>HTTPSの直接ストリームURL（MP3 / AAC など）を登録できます。radiko・Spotifyなど、ログインや専用アプリが必要なサービスのURLをそのまま再生する機能ではありません。</div>
@@ -824,6 +846,7 @@ function setAppView(view){
   }else{
     const ra=$('radioAudio');
     if(ra && !ra.paused) ra.pause();
+    const frame=$('radioNativeFrame');if(frame&&frame.hasAttribute('src'))frame.removeAttribute('src');
   }
   const status=$('status');
   if(status){
@@ -904,6 +927,35 @@ function radioMediaErrorDescription(e){
   return '接続に失敗しました。URL、ネット接続、端末対応形式を確認してください。';
 }
 
+
+// v2.5: A direct browser navigation uses the same loading path as entering
+// the stream URL in Chrome's address bar. Unlike <audio>, it leaves the app.
+// This is an explicit user action; never open tabs or navigate on page load.
+function radioNeedsDirect(station){
+  if(!station||!station.url)return false;
+  try{const h=new URL(station.url).hostname.toLowerCase();return h==='somafm.com'||h.endsWith('.somafm.com')}
+  catch(e){return false}
+}
+function radioCloseNativeFrame(){
+  const f=$('radioNativeFrame');
+  if(f&&f.hasAttribute('src'))f.removeAttribute('src');
+}
+function radioOpenDirect(){
+  const station=radioCurrent();
+  if(!station||!radioUrlOk(station.url)){radioSetState('error','配信URLが正しくありません');return}
+  // Avoid keeping another sound source active when leaving this app.
+  radioReqSerial++;radioCancelAttempt();
+  radioAudio.pause();radioAudio.removeAttribute('src');radioAudio.load();
+  radioCloseNativeFrame();
+  try{if(audio&&!audio.paused)audio.pause()}catch(e){}
+  try{radioSave()}catch(e){}
+  radioSetState('external','Chromeで直接再生を開きます。プレーヤーへ戻るにはブラウザの「戻る」を使ってください。直接再生の停止や音量変更はChrome側で操作します。');
+  // A navigation link with noreferrer is closer to typing the URL into Chrome's address bar.
+  const link=document.createElement('a');
+  link.href=station.url;link.target='_self';link.rel='noreferrer';link.referrerPolicy='no-referrer';
+  document.body.appendChild(link);link.click();link.remove();
+}
+
 function radioClock(){const d=new Date();const hh=String(d.getHours()).padStart(2,'0');const mm=String(d.getMinutes()).padStart(2,'0');$('netClock').textContent=hh+':'+mm}
 function radioUpdateUI(){
   const stations=radioAll(), cur=radioCurrent();
@@ -919,10 +971,11 @@ function radioUpdateUI(){
   $('netSourceLabel').textContent='Internet Radio';
   $('netRightLabel').textContent=cur?('P'+String(radioIndex+1).padStart(2,'0')):'NET';
   $('radioDirectLink').href=cur&&radioUrlOk(cur.url)?cur.url:'https://kexp.streamguys1.com/kexp128.mp3';
-  $('netStateLabel').textContent=radioState==='playing'?'▶ PLAYING':radioState==='buffering'?'◌ CONNECTING':radioState==='paused'?'Ⅱ PAUSED':radioState==='error'?'ERROR':'■ STANDBY';
+  $('netStateLabel').textContent=radioState==='playing'?'▶ PLAYING':radioState==='buffering'?'◌ CONNECTING':radioState==='paused'?'Ⅱ PAUSED':radioState==='error'?'ERROR':radioState==='external'?'↗ CHROME':'■ STANDBY';
   $('netProgressBar').style.width=(radioState==='playing' ? String(12+(netProgressTick%70)) : radioState==='buffering' ? '24' : '42') + '%';
   $('netElapsed').textContent=radioState==='playing'?'LIVE':radioState==='buffering'?'BUF':'LIVE';
-  $('radioPlay').textContent=radioState==='playing'?'Ⅱ 一時停止':'▶ 再生';
+  $('radioPlay').textContent=radioNeedsDirect(cur)?'↗ Chromeで再生':(radioState==='playing'?'Ⅱ 一時停止':'▶ 再生');
+  $('radioDirectHint').textContent=radioNeedsDirect(cur)?'この局は音声タグでは失敗しました。Chromeの直接再生を使います。再生中はアプリの音量・停止ボタンでは操作できません。':'KEXPなどは通常の▶再生でアプリ内再生します。Chrome直接再生も選べます。';
 }
 function radioSetState(state,msg){radioState=state; if(msg)radioSetMessage(msg); radioUpdateUI();}
 // v2.2: Diagnose each station and retry historically used SomaFM relay hostnames.
@@ -985,10 +1038,11 @@ function radioTrySource(attempt,at){
 }
 function radioVolumeSet(v){radioAudio.volume=Math.max(0,Math.min(1,(Number(v)||0)/100)); radioSave(); radioUpdateUI()}
 function radioPause(silent){radioReqSerial++;radioCancelAttempt();radioAudio.pause();radioSetState('paused',silent?'':'ラジオを一時停止しました')}
-function radioStop(silent){radioReqSerial++;radioCancelAttempt();radioAudio.pause();radioAudio.removeAttribute('src');radioAudio.load();delete radioAudio.dataset.stationId;radioSetState('standby',silent?'':'ラジオを停止しました')}
+function radioStop(silent){radioCloseNativeFrame();radioReqSerial++;radioCancelAttempt();radioAudio.pause();radioAudio.removeAttribute('src');radioAudio.load();delete radioAudio.dataset.stationId;radioSetState('standby',silent?'':'ラジオを停止しました')}
 // v2.4: Native-media simple mode. No artificial 9-second cutoff, forced load(), or automatic relay churn.
 function radioPlay(){
   const station=radioCurrent();if(!station){radioSetState('error','ラジオ局を選択してください');return}
+  if(radioNeedsDirect(station)){radioOpenDirect();return}
   const serial=++radioReqSerial;
   radioCancelAttempt();
   try{if(audio&&!audio.paused)audio.pause()}catch(e){}
@@ -1020,11 +1074,21 @@ function radioPlayFallback(){
   radioTrySource(attempt,0);
 }
 function radioToggle(){if(!radioAudio.paused&&radioState==='playing')radioPause();else radioPlay()}
-function radioSelect(index,autoplay){const all=radioAll();if(!all.length)return;radioReqSerial++;radioCancelAttempt();radioIndex=((index%all.length)+all.length)%all.length;radioAudio.pause();radioAudio.removeAttribute('src');radioAudio.load();delete radioAudio.dataset.stationId;radioSave();radioSetState('standby',all[radioIndex].name+' を選択しました');if(autoplay)radioPlay()}
+function radioSelect(index,autoplay){const all=radioAll();if(!all.length)return;radioCloseNativeFrame();radioReqSerial++;radioCancelAttempt();radioIndex=((index%all.length)+all.length)%all.length;radioAudio.pause();radioAudio.removeAttribute('src');radioAudio.load();delete radioAudio.dataset.stationId;radioSave();radioSetState('standby',all[radioIndex].name+' を選択しました');if(autoplay){if(radioNeedsDirect(radioCurrent()))radioSetMessage('SomaFM局を選択しました。「Chromeで再生」を押してください。');else radioPlay()}}
 function radioShift(delta){radioSelect(radioIndex+delta,!radioAudio.paused||radioState==='buffering')}
 radioLoad(); radioClock(); setInterval(()=>{radioClock(); netProgressTick=(netProgressTick+7)%80; if(radioState==='playing') radioUpdateUI()},1200); radioUpdateUI();
 $('radioStations').addEventListener('change',e=>radioSelect(Number(e.target.value), radioState==='playing'||radioState==='buffering'));
 $('radioPlay').addEventListener('click',radioToggle);
+$('radioChromeDirect').addEventListener('click',radioOpenDirect);
+$('radioFramePlay').addEventListener('click',()=>{
+  const cur=radioCurrent();if(!cur||!radioUrlOk(cur.url))return;
+  radioReqSerial++;radioCancelAttempt();radioAudio.pause();
+  try{if(audio&&!audio.paused)audio.pause()}catch(e){}
+  const frame=$('radioNativeFrame');frame.src=cur.url;
+  radioSetState('standby','試験表示中：画面内のブラウザ再生枠を操作してください。成否は自動判定できません。');
+});
+$('radioFrameStop').addEventListener('click',()=>{radioCloseNativeFrame();radioSetState('standby','画面内の試験再生を閉じました')});
+window.addEventListener('pageshow',event=>{if(event.persisted&&radioState==='external')radioSetState('standby','Chromeから戻りました。再生する場合は局を選択して再生を押してください。')});
 $('radioStop').addEventListener('click',()=>radioStop());
 $('radioFallbackManual').addEventListener('click',radioPlayFallback);
 $('radioPrev').addEventListener('click',()=>radioShift(-1));
