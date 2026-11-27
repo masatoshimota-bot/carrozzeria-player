@@ -170,6 +170,10 @@ button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button
 
 .radio-verifyline{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:11px;padding:7px 0 4px}
 .radio-verifyline a{color:#bce7fa;text-decoration:underline;overflow-wrap:anywhere}.radio-verifyline .btn{min-height:29px;font-size:11px;padding:5px 10px}
+
+.radio-mode-version{display:inline-block;font:700 11px Consolas,monospace;letter-spacing:.04em;color:#ade1f2;border:1px solid #4c7f91;border-radius:7px;padding:7px 8px;white-space:nowrap}
+.radio-verifyline{flex-wrap:wrap;gap:8px}
+@media(max-height:520px) and (orientation:landscape){.radio-mode-version{font-size:9px;padding:5px 6px}#radioFallbackManual{padding:5px 7px}}
 </style>
 </head>
 <body>
@@ -211,12 +215,12 @@ button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button
 <button class="btn radio-genre-search" id="radioDiscoverRnb" type="button" title="公開ディレクトリからR&B・SOUL系のラジオ局を探して登録">＋ 他社R&B / SOUL局</button>
 <button class="btn" id="radioPrev">⏮ 前局</button>
 <button class="btn primary" id="radioPlay">▶ 再生</button>
-<button class="btn" id="radioStop">■ 停止</button>
+<button class="btn" id="radioStop">■ 停止</button><button class="btn" id="radioFallbackManual" type="button" title="簡易再生できないときだけ旧方式で配信先を切り替えます">↻ 別経路で試す</button>
 <button class="btn" id="radioNext">次局 ⏭</button>
 <label class="radio-vol">VOL <input id="radioVolume" max="100" min="0" step="1" type="range" value="60"/><output id="radioVolumeValue">60</output></label>
 </div>
-<div class="radio-panel-note" id="radioMessage">KEXPは動作確認済み。ほかの局は再生に成功した場合だけ「✓」と記録します。</div>
-<div class="radio-verifyline"><a id="radioDirectLink" target="_blank" rel="noopener noreferrer" href="https://kexp.streamguys1.com/kexp128.mp3">選択中の配信URLを直接開いて確認</a><button class="btn" id="radioNextUntested" type="button">次の未確認局へ</button></div>
+<div class="radio-panel-note" id="radioMessage">v2.4 / 簡易再生方式：通常再生は配信先を自動切替しません。音が出ない場合は「別経路で試す」または「配信URLを直接開く」で確認してください。</div>
+<div class="radio-verifyline"><span class="radio-mode-version">NET RADIO v2.4 / SIMPLE</span><a id="radioDirectLink" target="_blank" rel="noopener noreferrer" href="https://kexp.streamguys1.com/kexp128.mp3">選択中の配信URLを直接開いて確認</a><button class="btn" id="radioNextUntested" type="button">次の未確認局へ</button></div>
 <details class="radio-panel-settings"><summary>＋ ネットラジオ局の追加・管理（直接ストリームURL）</summary>
 <div class="inner">
 <div>HTTPSの直接ストリームURL（MP3 / AAC など）を登録できます。radiko・Spotifyなど、ログインや専用アプリが必要なサービスのURLをそのまま再生する機能ではありません。</div>
@@ -982,8 +986,33 @@ function radioTrySource(attempt,at){
 function radioVolumeSet(v){radioAudio.volume=Math.max(0,Math.min(1,(Number(v)||0)/100)); radioSave(); radioUpdateUI()}
 function radioPause(silent){radioReqSerial++;radioCancelAttempt();radioAudio.pause();radioSetState('paused',silent?'':'ラジオを一時停止しました')}
 function radioStop(silent){radioReqSerial++;radioCancelAttempt();radioAudio.pause();radioAudio.removeAttribute('src');radioAudio.load();delete radioAudio.dataset.stationId;radioSetState('standby',silent?'':'ラジオを停止しました')}
+// v2.4: Native-media simple mode. No artificial 9-second cutoff, forced load(), or automatic relay churn.
 function radioPlay(){
   const station=radioCurrent();if(!station){radioSetState('error','ラジオ局を選択してください');return}
+  const serial=++radioReqSerial;
+  radioCancelAttempt();
+  try{if(audio&&!audio.paused)audio.pause()}catch(e){}
+  radioSetState('buffering','簡易接続中：'+radioHost(station.url)+'。今回は自動切替せず待機します。');
+  try{
+    // Reset when changing station, but keep a same-station pause/resume lightweight.
+    if(radioAudio.dataset.stationId!==station.id || radioAudio.getAttribute('src')!==station.url){
+      radioAudio.pause();
+      radioAudio.removeAttribute('src');
+      radioAudio.src=station.url;
+      radioAudio.dataset.stationId=station.id;
+      // Deliberately do not call load(); assigning src loads the resource.
+    }
+    const result=radioAudio.play(); // immediate within user's click gesture
+    if(result && typeof result.catch==='function')result.catch(e=>{
+      if(serial!==radioReqSerial)return;
+      if(e&&e.name==='AbortError')return; // a newer selection canceled it
+      radioTestRecord(station,false);
+      radioSetState('error','簡易再生で失敗：'+radioMediaErrorDescription(e)+'。直接再生できる場合はアプリ内の音声読み込みとの相性が疑われます。');
+    });
+  }catch(e){if(serial!==radioReqSerial)return;radioSetState('error','簡易再生で失敗：'+radioMediaErrorDescription(e))}
+}
+function radioPlayFallback(){
+  const station=radioCurrent();if(!station)return;
   const serial=++radioReqSerial;radioCancelAttempt();
   try{if(audio&&!audio.paused)audio.pause()}catch(e){}
   const attempt={serial,station,urls:radioCandidates(station),index:-1,advanceFor:-1,finished:false,failures:[],timer:null};
@@ -997,6 +1026,7 @@ radioLoad(); radioClock(); setInterval(()=>{radioClock(); netProgressTick=(netPr
 $('radioStations').addEventListener('change',e=>radioSelect(Number(e.target.value), radioState==='playing'||radioState==='buffering'));
 $('radioPlay').addEventListener('click',radioToggle);
 $('radioStop').addEventListener('click',()=>radioStop());
+$('radioFallbackManual').addEventListener('click',radioPlayFallback);
 $('radioPrev').addEventListener('click',()=>radioShift(-1));
 $('radioNext').addEventListener('click',()=>radioShift(1));
 $('radioVolume').addEventListener('input',e=>radioVolumeSet(e.target.value));
@@ -1030,13 +1060,14 @@ radioAudio.addEventListener('playing',()=>{
     radioTestRecord(a.station,true);
     radioCancelAttempt();
   }
+  if(!a)radioTestRecord(radioCurrent(),true);
   radioSetState('playing',(radioCurrent()?.name||'ラジオ')+' を再生中 '+(radioAudio.currentSrc?'('+radioHost(radioAudio.currentSrc)+')':''));
 });
 radioAudio.addEventListener('pause',()=>{if(radioState==='playing')radioSetState('paused','ラジオを一時停止しました')});
 radioAudio.addEventListener('error',()=>{
   const a=radioAttempt;
   if(a){radioTryNext(a,a.index,radioMediaErrorDescription(null));return}
-  if(radioAudio.getAttribute('src')){radioTestRecord(radioCurrent(),false);radioSetState('error',radioMediaErrorDescription(null));}
+  if(radioAudio.getAttribute('src')){radioTestRecord(radioCurrent(),false);radioSetState('error','簡易再生エラー：'+radioMediaErrorDescription(null)+'。配信URLの直接再生が可能ならブラウザ内音声タグとの相性を疑ってください。');}
 });
 radioAudio.addEventListener('ended',()=>radioSetState('standby','このストリームは終了しました'));
 
