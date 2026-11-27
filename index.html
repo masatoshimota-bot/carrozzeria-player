@@ -186,6 +186,16 @@ button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button
 .radio-direct-hint{font-size:12px; color:#c8dbe6; padding:7px 2px 0; line-height:1.55}
 .radio-direct-hint a{color:#9fe3ff}
 
+
+/* Optional audio relay settings. Opt-in, not connected by default. */
+.radio-relay-settings{margin:10px 0;padding:10px;border:1px solid #2a6473;background:#081720;border-radius:10px;color:#a8e5ee;font-size:12px}
+.radio-relay-settings summary{cursor:pointer;color:#8cefff;font-weight:800}
+.radio-relay-desc{margin:8px 0;line-height:1.65;color:#a9c0c9}
+.radio-relay-input-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.radio-relay-input-row input{flex:1 1 260px;min-width:0;background:#081c27;color:#e2fcff;border:1px solid #316f7f;border-radius:8px;padding:10px;font-size:14px}
+.radio-relay-state{padding:8px 0;color:#d6f0f4;overflow-wrap:anywhere}
+.radio-relay-desc code{color:#e4faff}
+
 </style>
 </head>
 <body>
@@ -232,7 +242,7 @@ button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button
 <button class="btn" id="radioChromeDirect" type="button" title="URLをChromeで直接開きます。再生中はこのページを離れます。">↗ Chromeで直接再生</button>
 <label class="radio-vol">VOL <input id="radioVolume" max="100" min="0" step="1" type="range" value="60"/><output id="radioVolumeValue">60</output></label>
 </div>
-<div class="radio-panel-note" id="radioMessage">v2.5 / KEXPなどはアプリ内再生。SomaFMは「Chromeで直接再生」を使います。Chrome再生中はブラウザの戻る操作でこの画面へ戻れます。</div>
+<div class="radio-panel-note" id="radioMessage">v2.6 / SomaFMはChrome直接再生、または任意の中継設定で画面内再生を試せます。</div>
 
 <div class="radio-direct-hint" id="radioDirectHint" aria-live="polite">SomaFMはブラウザで直接開く方式が利用できます。Chromeでの再生中は、アプリ内の音量・停止ボタンでは操作できません。</div>
 <details class="radio-native-fallback" id="radioNativeDetails">
@@ -242,7 +252,15 @@ button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button
   <iframe title="選択中のラジオ局のブラウザ直接再生（試験）" id="radioNativeFrame" allow="autoplay"></iframe>
 </details>
 
-<div class="radio-verifyline"><span class="radio-mode-version">NET RADIO v2.5 / DIRECT</span><a id="radioDirectLink" target="_blank" rel="noopener noreferrer" href="https://kexp.streamguys1.com/kexp128.mp3">選択中の配信URLを直接開いて確認</a><button class="btn" id="radioNextUntested" type="button">次の未確認局へ</button></div>
+<details class="radio-relay-settings" id="radioRelayDetails">
+ <summary>⚙ SomaFMを画面内で聴くための音声中継設定（試験版）</summary>
+ <div class="radio-relay-desc">Chrome直接再生は成功した一方、この端末では外部の音声タグ／埋め込み再生が失敗しています。以下に自分で公開したCloudflare WorkerのURLを設定すると、SomaFM 5局だけ中継経由で画面内再生を試せます。<strong>中継が必ず成功する保証はありません。</strong> 使用しない場合は未設定のままにしてください。</div>
+ <div class="radio-relay-input-row"><input type="url" id="radioRelayUrl" spellcheck="false" inputmode="url" placeholder="https://your-worker.example.workers.dev" aria-label="Cloudflare Worker の公開URL"/><button class="btn" id="radioRelaySave" type="button">中継URLを保存</button><button class="btn" id="radioRelayCheck" type="button">接続確認</button><button class="btn" id="radioRelayDisable" type="button">設定を解除</button></div>
+ <div class="radio-relay-state" id="radioRelayInfo">中継未設定。配信元を直接開く方式は引き続き利用できます。</div>
+ <div class="radio-relay-desc">付属の <code>cloudflare-worker/worker.js</code> をCloudflare Workersにデプロイしてください。第三者が提供する不明な中継URLは入力しないでください。</div>
+</details>
+
+<div class="radio-verifyline"><span class="radio-mode-version">NET RADIO v2.6 / RELAY OPTION</span><a id="radioDirectLink" target="_blank" rel="noopener noreferrer" href="https://kexp.streamguys1.com/kexp128.mp3">選択中の配信URLを直接開いて確認</a><button class="btn" id="radioNextUntested" type="button">次の未確認局へ</button></div>
 <details class="radio-panel-settings"><summary>＋ ネットラジオ局の追加・管理（直接ストリームURL）</summary>
 <div class="inner">
 <div>HTTPSの直接ストリームURL（MP3 / AAC など）を登録できます。radiko・Spotifyなど、ログインや専用アプリが必要なサービスのURLをそのまま再生する機能ではありません。</div>
@@ -931,10 +949,69 @@ function radioMediaErrorDescription(e){
 // v2.5: A direct browser navigation uses the same loading path as entering
 // the stream URL in Chrome's address bar. Unlike <audio>, it leaves the app.
 // This is an explicit user action; never open tabs or navigate on page load.
+
+// v2.6: Optional, user-configured Cloudflare Worker audio relay. No third-party proxy is preconfigured.
+// Builtin SomaFM stations only; never construct an open proxy from arbitrary station URLs.
+const RADIO_RELAY_KEY='pioneer-radio-cloudflare-relay-v1';
+const RADIO_RELAY_PATHS={
+ 'soma-7soul':'7soul',
+ 'soma-beatblender':'beatblender',
+ 'secretagent':'secretagent',
+ 'groovesalad':'groovesalad',
+ 'dronezone':'dronezone'
+};
+let radioRelayBase='';
+function radioRelayNormalize(raw){
+ try{
+  const x=new URL(String(raw||'').trim());
+  if(x.protocol!=='https:'||x.username||x.password||x.search||x.hash||x.pathname!=='/')return '';
+  return x.origin;
+ }catch(e){return ''}
+}
+function radioIsSoma(s){
+ if(!s||!s.url)return false;
+ try{const h=new URL(s.url).hostname.toLowerCase();return h==='somafm.com'||h.endsWith('.somafm.com')}
+ catch(e){return false}
+}
+function radioRelayFor(s){return radioRelayBase&&s&&RADIO_RELAY_PATHS[s.id]?radioRelayBase+'/radio/'+RADIO_RELAY_PATHS[s.id]:''}
+try{radioRelayBase=radioRelayNormalize(localStorage.getItem(RADIO_RELAY_KEY)||'')}catch(e){}
+function radioRelayRender(){
+ const inp=$('radioRelayUrl'),info=$('radioRelayInfo');
+ if(inp&&document.activeElement!==inp)inp.value=radioRelayBase;
+ if(info)info.textContent=radioRelayBase
+  ?'設定中：'+radioRelayBase+'（SomaFM 5局は中継で画面内再生を試します。失敗した場合は「Chromeで直接再生」を利用してください）'
+  :'中継未設定。SomaFMの局は「Chromeで再生」を利用します。';
+}
+function radioRelaySave(){
+ const raw=$('radioRelayUrl').value;
+ const url=radioRelayNormalize(raw);
+ if(!url){$('radioRelayInfo').textContent='HTTPSのWorker公開URLを入力してください。末尾はドメインだけ（/ や ? の後にパスなし）で指定します。';return}
+ radioStop(true);
+ radioRelayBase=url;
+ try{localStorage.setItem(RADIO_RELAY_KEY,url)}catch(e){}
+ radioRelayRender();radioSetState('standby','中継設定を保存しました。SomaFMの局を選び「▶ 再生（中継）」を押してください。');
+}
+function radioRelayDisable(){
+ radioStop(true);radioRelayBase='';
+ try{localStorage.removeItem(RADIO_RELAY_KEY)}catch(e){}
+ radioRelayRender();radioSetState('standby','中継設定を解除しました。Chrome直接再生は引き続き利用できます。');
+}
+async function radioRelayCheck(){
+ const raw=radioRelayNormalize($('radioRelayUrl').value)||radioRelayBase;
+ if(!raw){$('radioRelayInfo').textContent='先に中継URLを入力してください。';return}
+ $('radioRelayInfo').textContent='Workerの応答を確認中です…';
+ try{
+  const resp=await fetch(raw+'/health',{cache:'no-store',mode:'cors'});
+  if(!resp.ok)throw new Error('HTTP '+resp.status);
+  const data=await resp.json();
+  if(data&&data.service==='pioneer-radio-somafm-relay'){
+   $('radioRelayInfo').textContent='Workerの応答を確認しました。音声の再生可否は別です。「中継URLを保存」後、7 Inch Soulで試してください。';
+  }else $('radioRelayInfo').textContent='応答はありましたが、付属Workerの確認情報と一致しません。';
+ }catch(e){$('radioRelayInfo').textContent='Worker応答確認に失敗：'+String(e.message||e)+'。URL、公開設定、CORSを確認してください。'}
+}
+
 function radioNeedsDirect(station){
-  if(!station||!station.url)return false;
-  try{const h=new URL(station.url).hostname.toLowerCase();return h==='somafm.com'||h.endsWith('.somafm.com')}
-  catch(e){return false}
+  return radioIsSoma(station)&&!radioRelayFor(station);
 }
 function radioCloseNativeFrame(){
   const f=$('radioNativeFrame');
@@ -974,8 +1051,8 @@ function radioUpdateUI(){
   $('netStateLabel').textContent=radioState==='playing'?'▶ PLAYING':radioState==='buffering'?'◌ CONNECTING':radioState==='paused'?'Ⅱ PAUSED':radioState==='error'?'ERROR':radioState==='external'?'↗ CHROME':'■ STANDBY';
   $('netProgressBar').style.width=(radioState==='playing' ? String(12+(netProgressTick%70)) : radioState==='buffering' ? '24' : '42') + '%';
   $('netElapsed').textContent=radioState==='playing'?'LIVE':radioState==='buffering'?'BUF':'LIVE';
-  $('radioPlay').textContent=radioNeedsDirect(cur)?'↗ Chromeで再生':(radioState==='playing'?'Ⅱ 一時停止':'▶ 再生');
-  $('radioDirectHint').textContent=radioNeedsDirect(cur)?'この局は音声タグでは失敗しました。Chromeの直接再生を使います。再生中はアプリの音量・停止ボタンでは操作できません。':'KEXPなどは通常の▶再生でアプリ内再生します。Chrome直接再生も選べます。';
+  $('radioPlay').textContent=radioNeedsDirect(cur)?'↗ Chromeで再生':(radioState==='playing'?'Ⅱ 一時停止':radioRelayFor(cur)?'▶ 再生（中継）':'▶ 再生');
+  $('radioDirectHint').textContent=radioRelayFor(cur)?'SomaFMを登録したWorker経由で再生します。実機で再生できない場合は「Chromeで直接再生」を使ってください。':radioNeedsDirect(cur)?'この局は音声タグでは失敗しました。Chromeの直接再生を使います。再生中はアプリの音量・停止ボタンでは操作できません。':'KEXPなどは通常の▶再生でアプリ内再生します。Chrome直接再生も選べます。';
 }
 function radioSetState(state,msg){radioState=state; if(msg)radioSetMessage(msg); radioUpdateUI();}
 // v2.2: Diagnose each station and retry historically used SomaFM relay hostnames.
@@ -1043,16 +1120,17 @@ function radioStop(silent){radioCloseNativeFrame();radioReqSerial++;radioCancelA
 function radioPlay(){
   const station=radioCurrent();if(!station){radioSetState('error','ラジオ局を選択してください');return}
   if(radioNeedsDirect(station)){radioOpenDirect();return}
+  const playUrl=radioRelayFor(station)||station.url;
   const serial=++radioReqSerial;
   radioCancelAttempt();
   try{if(audio&&!audio.paused)audio.pause()}catch(e){}
-  radioSetState('buffering','簡易接続中：'+radioHost(station.url)+'。今回は自動切替せず待機します。');
+  radioSetState('buffering',(radioRelayFor(station)?'中継接続中：':'簡易接続中：')+radioHost(playUrl)+'。自動サーバー切替はしません。');
   try{
     // Reset when changing station, but keep a same-station pause/resume lightweight.
-    if(radioAudio.dataset.stationId!==station.id || radioAudio.getAttribute('src')!==station.url){
+    if(radioAudio.dataset.stationId!==station.id || radioAudio.getAttribute('src')!==playUrl){
       radioAudio.pause();
       radioAudio.removeAttribute('src');
-      radioAudio.src=station.url;
+      radioAudio.src=playUrl;
       radioAudio.dataset.stationId=station.id;
       // Deliberately do not call load(); assigning src loads the resource.
     }
@@ -1061,7 +1139,7 @@ function radioPlay(){
       if(serial!==radioReqSerial)return;
       if(e&&e.name==='AbortError')return; // a newer selection canceled it
       radioTestRecord(station,false);
-      radioSetState('error','簡易再生で失敗：'+radioMediaErrorDescription(e)+'。直接再生できる場合はアプリ内の音声読み込みとの相性が疑われます。');
+      radioSetState('error','再生で失敗：'+radioMediaErrorDescription(e)+'。中継経由でも失敗する場合はChromeで直接再生してください。');
     });
   }catch(e){if(serial!==radioReqSerial)return;radioSetState('error','簡易再生で失敗：'+radioMediaErrorDescription(e))}
 }
@@ -1076,7 +1154,11 @@ function radioPlayFallback(){
 function radioToggle(){if(!radioAudio.paused&&radioState==='playing')radioPause();else radioPlay()}
 function radioSelect(index,autoplay){const all=radioAll();if(!all.length)return;radioCloseNativeFrame();radioReqSerial++;radioCancelAttempt();radioIndex=((index%all.length)+all.length)%all.length;radioAudio.pause();radioAudio.removeAttribute('src');radioAudio.load();delete radioAudio.dataset.stationId;radioSave();radioSetState('standby',all[radioIndex].name+' を選択しました');if(autoplay){if(radioNeedsDirect(radioCurrent()))radioSetMessage('SomaFM局を選択しました。「Chromeで再生」を押してください。');else radioPlay()}}
 function radioShift(delta){radioSelect(radioIndex+delta,!radioAudio.paused||radioState==='buffering')}
-radioLoad(); radioClock(); setInterval(()=>{radioClock(); netProgressTick=(netProgressTick+7)%80; if(radioState==='playing') radioUpdateUI()},1200); radioUpdateUI();
+radioLoad(); radioRelayRender();
+$('radioRelaySave').addEventListener('click',radioRelaySave);
+$('radioRelayDisable').addEventListener('click',radioRelayDisable);
+$('radioRelayCheck').addEventListener('click',radioRelayCheck);
+radioClock(); setInterval(()=>{radioClock(); netProgressTick=(netProgressTick+7)%80; if(radioState==='playing') radioUpdateUI()},1200); radioUpdateUI();
 $('radioStations').addEventListener('change',e=>radioSelect(Number(e.target.value), radioState==='playing'||radioState==='buffering'));
 $('radioPlay').addEventListener('click',radioToggle);
 $('radioChromeDirect').addEventListener('click',radioOpenDirect);
